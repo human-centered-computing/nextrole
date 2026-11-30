@@ -41,3 +41,26 @@ Bu çalışma alanı artık bağımsız bir Compose projesi içerir. Arayüz `..
 NextRole servis kodu, kullanıcıya ait NextLife çalışma kopyasından `service/` klasörüne taşındı.
 
 Harran ayarları yalnızca [NextConfig](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr) içinde tutulur. `scripts/module.sh` başlatıcısını kullanın. Bkz. [taşıma kaynak bilgisi](https://github.com/human-centered-computing/nextlife-framework/blob/main/migration-provenance.json). 30 Kasım 2026 yerel SSO/API kontrollerinin başarılı olduğu raporlandı; canlı sisteme geçiş iddiası yoktur. Uygulama kodu ve yerel Compose projesi şu anda Framework içinde kalmaktadır; bağımsız kod aktarımı ve doğrulaması ayrı çalışmadır. Bu depo çalışan bir kurulum iddiasında bulunmaz.
+
+## Kaynak ve Docker komutları
+
+Ürün kaynağı bu bağımsız depodadır. Framework tanım ve mimari başvurusudur. Harran ayarları NextConfig altından alınır.
+
+```bash
+docker build -t hcc/nextrole:local .
+cd ../nextconfig/harran.edu.tr/NextRole
+./run.sh up -d --build
+# Hazırlık sonrası eşdeğer Docker komutu:
+docker compose --env-file .runtime/deployment.env -f docker-compose.yml up -d --build
+```
+
+Parolalar ve TLS anahtarları Git'e veya imaja yazılmaz. Her modül ayrı proje/veritabanı yaşam döngüsüne sahiptir; ortak giriş NextID üzerinden yapılır.
+
+## Alan adıyla yerel çalıştırma
+
+```bash
+cd ../nextconfig/harran.edu.tr/NextRole
+./run.sh up -d --build
+```
+
+Tüm kaynaklar sabitlenmiş HCC depo sürümlerinden alınır; eski NETXLIFE klasörü çalışma bağımlılığı değildir. Yerel alan adı ve sertifika kurulumundaki yönetici adımı NextConfig içinde açıklanır. Yeni adresler https://nextlife.harran.edu.tr ve https://nextid.harran.edu.tr olacaktır.
