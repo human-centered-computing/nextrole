@@ -1,0 +1,74 @@
+{
+  "name": "hcc-nextrole",
+  "services": {
+    "api": {
+      "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile"
+      },
+      "image": "hcc/nextrole:local",
+      "environment": {
+        "NEXTROLE_NEXTID_URL": "${NEXTID_INTERNAL_URL:?Set identity URL}",
+        "NEXTROLE_NEXTID_REALM": "${NEXTID_REALM:?Set realm}",
+        "NEXTROLE_ISSUER_URI": "${NEXTID_ISSUER:?Set issuer}",
+        "NEXTROLE_NEXTID_CLIENT_ID": "nextrole-service",
+        "NEXTROLE_NEXTID_CLIENT_SECRET": "${NEXTROLE_SERVICE_SECRET:?Set service credential}",
+        "NEXTROLE_NEXTLOG_AUDIT_URL": "${NEXTLOG_AUDIT_URL:-http://host.docker.internal:8193/api/audit-events}",
+        "NEXTLOG_INGEST_API_KEY": "${NEXTLOG_INGEST_API_KEY:?Set audit key}"
+      },
+      "ports": [
+        "127.0.0.1:${API_PORT:-8191}:8096"
+      ],
+      "extra_hosts": [
+        "host.docker.internal:host-gateway"
+      ],
+      "restart": "unless-stopped",
+      "networks": {
+        "default": null,
+        "ingress": {
+          "aliases": [
+            "hcc-nextrole-api"
+          ]
+        }
+      }
+    },
+    "ui": {
+      "build": {
+        "context": "${NEXTLIFE_SOURCE:-../nextlife}",
+        "dockerfile": "Dockerfile"
+      },
+      "image": "hcc/nextrole-ui:local",
+      "ports": [
+        "127.0.0.1:${UI_PORT:-8190}:80"
+      ],
+      "volumes": [
+        "${RUNTIME_CONFIG:?Set RUNTIME_CONFIG to the institution runtime JSON}:/usr/share/nginx/html/assets/runtime-config.json:ro",
+        "${BRANDING_ROOT:?Set institution branding root}/logos:/usr/share/nginx/html/assets/logos:ro",
+        "${BRANDING_ROOT:?Set institution branding root}/videos:/usr/share/nginx/html/assets/videos:ro"
+      ],
+      "extra_hosts": [
+        "host.docker.internal:host-gateway"
+      ],
+      "restart": "unless-stopped",
+      "networks": {
+        "default": null,
+        "ingress": {
+          "aliases": [
+            "hcc-nextrole-ui"
+          ]
+        }
+      },
+      "environment": {
+        "NEXTROLE_API_URL": "http://hcc-nextrole-api:8096",
+        "NEXTLOG_API_URL": "http://hcc-nextlog-api:8095",
+        "NEXTSUPPORT_API_URL": "http://hcc-nextsupport-api:8097"
+      }
+    }
+  },
+  "networks": {
+    "ingress": {
+      "external": true,
+      "name": "${HCC_INGRESS_NETWORK:-hcc-harran-ingress}"
+    }
+  }
+}

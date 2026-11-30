@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
-> The implementation and local Compose project currently remain in the Framework; standalone source transfer and validation are separate work. This repository does not claim a working deployment.
+> Product source and Docker packaging now live in this repository. Harran deployment configuration is loaded from NextConfig; Framework owns the specification. Local domain validation is recorded in the deployment runbook.
 >
 > [Source specification](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextRole/README.md) · [Planning and analysis](https://github.com/human-centered-computing/nextroadmap/tree/main/NextRole)
 
@@ -36,8 +36,32 @@ Application-specific configuration, interfaces, and integrations belong here. Sh
 
 The [personal NextLife app workspace](https://github.com/muratdelen/NextLife/tree/main/apps/NextRole) remains a historical reference. Review dependencies, licenses, privacy and secrets before further migration.
 
-This workspace now includes an independent Compose project. The interface is built from `../NextLife/frontend` with a module-specific runtime configuration supplied by private NextConfig. Each deployment has its own network and lifecycle. NextID is reached by URL rather than a cross-module Compose dependency.
+This workspace now includes an independent Compose project. The interface is built from the shared NextLife product source with a module-specific runtime configuration supplied by private NextConfig. Each deployment has its own network and lifecycle. NextID is reached by URL rather than a cross-module Compose dependency.
 
 NextRole service code was migrated from the user-owned NextLife working copy to `service/`.
 
-Harran configuration is maintained only in [NextConfig](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr). Use its `scripts/module.sh` launcher. See [migration provenance](https://github.com/human-centered-computing/nextlife-framework/blob/main/migration-provenance.json). Local SSO/API checks were reported successful on 30 November 2026; no production cutover is claimed. The implementation and local Compose project currently remain in the Framework; standalone source transfer and validation are separate work. This repository does not claim a working deployment.
+Harran configuration is maintained only in [NextConfig](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr). Use its `scripts/module.sh` launcher. See [migration provenance](https://github.com/human-centered-computing/nextlife-framework/blob/main/migration-provenance.json). Local SSO/API checks were reported successful on 30 November 2026; no production cutover is claimed. Product source and Docker packaging now live in this repository. Harran deployment configuration is loaded from NextConfig; Framework owns the specification. Local domain validation is recorded in the deployment runbook.
+
+## Build and Docker run
+
+```bash
+docker build -t hcc/nextrole:local .
+# Institution configuration and one-command startup:
+cd ../nextconfig/harran.edu.tr/NextRole
+./run.sh up -d --build
+# After preparation, the equivalent Docker command is:
+docker compose --env-file .runtime/deployment.env -f docker-compose.yml up -d --build
+```
+
+Source is fetched from the independent HCC repositories at revisions pinned by private NextConfig. Run the institution launcher rather than supplying demo passwords. TLS keys and credentials are runtime-only; human records stay in private databases. See `README.tr.md` for Turkish commands.
+
+## Complete source-to-institution deployment
+
+Clone the HCC `nextconfig` repository beside this product, then use its institution launcher. It fetches pinned product sources from HCC and builds images without any dependency on the previous NETXLIFE directory.
+
+```bash
+cd ../nextconfig/harran.edu.tr/NextRole
+./run.sh up -d --build
+```
+
+The canonical local URLs are `https://nextlife.harran.edu.tr` and `https://nextid.harran.edu.tr`. Initial local hostname and certificate installation requires the operating-system administrator step documented in NextConfig. Existing databases are preserved; changing a realm image does not overwrite an existing realm automatically.
