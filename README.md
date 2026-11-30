@@ -36,7 +36,7 @@ Application-specific configuration, interfaces, and integrations belong here. Sh
 
 The [personal NextLife app workspace](https://github.com/muratdelen/NextLife/tree/main/apps/NextRole) remains a historical reference. Review dependencies, licenses, privacy and secrets before further migration.
 
-This workspace now includes an independent Compose project. The interface is built from `../NextLife/frontend` with a module-specific runtime configuration supplied by private NextConfig. Each deployment has its own network and lifecycle. NextID is reached by URL rather than a cross-module Compose dependency.
+This workspace now includes an independent Compose project. The interface is built from the shared NextLife product source with a module-specific runtime configuration supplied by private NextConfig. Each deployment has its own network and lifecycle. NextID is reached by URL rather than a cross-module Compose dependency.
 
 NextRole service code was migrated from the user-owned NextLife working copy to `service/`.
 
