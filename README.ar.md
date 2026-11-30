@@ -1,0 +1,43 @@
+# NextRole
+
+[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+
+> يبقى التنفيذ ومشروع Compose المحلي حاليًا في إطار العمل؛ ويُعد نقل المصدر والتحقق منه عملاً منفصلاً. لا يدّعي هذا المستودع وجود نشر عامل.
+>
+> [المواصفات المصدرية](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextRole/README.ar.md) · [التخطيط والتحليل](https://github.com/human-centered-computing/nextroadmap/tree/main/NextRole)
+
+> **معيار التوطين:** الإنجليزية هي اللغة المرجعية والافتراضية والاحتياطية؛ والألمانية والتركية والعربية ترجمات إلزامية قابلة للاختيار. يجوز الاحتفاظ باللغات الإضافية الموجودة. راجع [سياسة HCC](https://github.com/human-centered-computing/.github/blob/main/POLICIES.md#10-multilingual-and-universal-design).
+
+## المستودع واعتماديات الوحدات
+
+- **مستودع المنتج المستقل:** [NextRole](https://github.com/human-centered-computing/nextrole)
+- [دليل مستودعات إطار العمل](https://github.com/human-centered-computing/nextlife-framework/blob/main/README.ar.md)
+
+**الوحدات والمستودعات المرتبطة (مراجع تصميمية وليست دليلًا على تكامل عامل):**
+
+- [NextID](https://github.com/human-centered-computing/nextid) · [مواصفات إطار العمل](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextID/README.ar.md)
+- [NextApproval](https://github.com/human-centered-computing/nextapproval) · [مواصفات إطار العمل](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextApproval/README.ar.md)
+- [NextAudit](https://github.com/human-centered-computing/nextaudit) · [مواصفات إطار العمل](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextAudit/README.ar.md)
+- [NextPerson](https://github.com/human-centered-computing/next-person) · [مواصفات إطار العمل](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextPerson/README.ar.md)
+
+## الغرض
+
+NextRole هو مساحة عمل تطبيق ضمن NextLife مخصصة لـتعريف الأدوار وإسنادها والتحكم في الوصول حسب الدور.
+
+## معايير التصميم والقبول (مقترحة)
+
+حدّد نطاق الدور والموافقة على إسناده والحد الأدنى من الصلاحيات والإلغاء وفصل الواجبات. يجب أن يكون منح الأدوار قابلًا للتدقيق.
+
+## الهندسة المعمارية
+
+تندرج هنا الإعدادات والواجهات والتكاملات الخاصة بالتطبيق. يجب أن تبقى مكونات Core المشتركة مفتوحة المصدر ذات إصدارات مستقلة، وأن تتم الإشارة إليها عبر [دليل Core المركزي](https://github.com/human-centered-computing/nextlife-framework/blob/main/Core/README.md) بدلًا من نسخها إلى هذه الوحدة.
+
+## العمل الحالي والتنفيذ المحلي
+
+تبقى [مساحة تطبيق NextLife الشخصية](https://github.com/muratdelen/NextLife/tree/main/apps/NextRole) مرجعًا تاريخيًا. يجب مراجعة التبعيات والتراخيص والخصوصية والأسرار قبل أي ترحيل إضافي.
+
+تتضمن مساحة العمل الآن مشروع Compose مستقلًا. تُبنى الواجهة من `../NextLife/frontend` باستخدام إعدادات وقت التشغيل الخاصة بالوحدة من NextConfig الخاص. لكل نشر شبكته ودورة حياته المستقلتان. يُوصل إلى NextID عبر عنوان URL بدلًا من اعتماد Compose بين الوحدات.
+
+رُحّل كود خدمة NextRole من نسخة عمل NextLife الخاصة بالمستخدم إلى `service/`.
+
+تُحفظ إعدادات حران حصريًا في [NextConfig](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr). استخدم المشغّل `scripts/module.sh`. راجع [مصدر الترحيل](https://github.com/human-centered-computing/nextlife-framework/blob/main/migration-provenance.json). أُبلغ عن نجاح فحوص SSO/API المحلية في 30 نوفمبر 2026؛ ولا يُدّعى تحويل نظام الإنتاج. يبقى التنفيذ ومشروع Compose المحلي حاليًا في إطار العمل؛ ويُعد نقل المصدر والتحقق منه عملاً منفصلاً. لا يدّعي هذا المستودع وجود نشر عامل.
