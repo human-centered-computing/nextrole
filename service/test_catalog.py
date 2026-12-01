@@ -61,6 +61,10 @@ class CatalogTests(unittest.TestCase):
   with patch.object(server.nextid,'catalog',return_value=([],clients,[a,b])),patch.object(server.nextid,'admin') as admin,patch.object(server,'write_audit',return_value={}):
    server.revoke_assignment(assignment['id'],'synthetic regression')
   args=admin.call_args;self.assertEqual(args.args[1],'users/synthetic-user/role-mappings/clients/client-b');self.assertEqual(args.args[2][0]['id'],'role-b')
+ def test_public_role_catalog_preserves_planned_enforcement_state(self):
+  role=server.nextid._role_model({'id':'planned','name':'nextledger.delete'},'REALM','nextid','NextID')
+  with patch.object(server.nextid,'catalog',return_value=([],[],[role])):
+   self.assertEqual(server.role_catalog()[0]['enforcement'],'PLANNED')
  def test_assign_and_revoke_permissions_are_separate(self):
   handler=object.__new__(server.Handler);handler.path='/api/nextrole/assignments';handler.headers={'Authorization':'Bearer synthetic'}
   for allowed in ['assign','revoke']:

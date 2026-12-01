@@ -588,6 +588,7 @@ def role_catalog():
             "applicationName",
             "riskLevel",
             "approvalRequired",
+            "enforcement",
         )}
         for role in roles
     ]
