@@ -64,3 +64,9 @@ cd ../nextconfig/harran.edu.tr/NextRole
 ```
 
 Tüm kaynaklar sabitlenmiş HCC depo sürümlerinden alınır; eski NETXLIFE klasörü çalışma bağımlılığı değildir. Yerel alan adı ve sertifika kurulumundaki yönetici adımı NextConfig içinde açıklanır. Yeni adresler https://nextlife.harran.edu.tr ve https://nextid.harran.edu.tr olacaktır.
+
+## Institution-wide module and permission catalog
+
+Katalog 36 Framework ürünü ve dokuz ilişkili çalışma alanını kapsar: 45 modül, 229 izin tanımı. Kuruma ait katalog NextConfig içinde tutulur ve `NEXTROLE_AUTHORIZATION_CATALOG` ile salt okunur bağlanır. Her modülde beş temel işlem; ayrıca NextOrg kapsam/hedef okuma ve NextRole atama/kaldırma izinleri tanımlıdır. Mevcut NextID rolleri korunur. Planlanan izin, işlemin uygulandığı veya servisin aktif olduğu anlamına gelmez. Otomatik rol ataması yapılmaz.
+
+Web istemcileri tek modül altında gruplanır; atama/kaldırma için gerçek istemci ve rol kimliği korunur. Portal rolü diğer bütün modüllere erişim sayılmaz. Yanlış modül/rol eşleşmesi reddedilir; atama ve kaldırma ayrı izinlerdir. Onay iş akışı ve süreli yetki bu kapsamda uygulanmadı. NextConfig içinden `bash harran.edu.tr/NextRole/run.sh up -d --build` ile çalıştırılır. 10 servis testi ve ortak arayüzde 41 test geçti; ana dal öncesi inceleme bekler.

@@ -65,3 +65,11 @@ cd ../nextconfig/harran.edu.tr/NextRole
 ```
 
 The canonical local URLs are `https://nextlife.harran.edu.tr` and `https://nextid.harran.edu.tr`. Initial local hostname and certificate installation requires the operating-system administrator step documented in NextConfig. Existing databases are preserved; changing a realm image does not overwrite an existing realm automatically.
+
+## Institution-wide module and permission catalog
+
+The institution authorization catalog now lists all 36 Framework products plus nine related workspaces. NextConfig owns the non-secret catalog, mounted read-only with `NEXTROLE_AUTHORIZATION_CATALOG`. It declares 229 permissions: five standard operations per module plus explicit NextOrg scope/routing and NextRole assignment/revocation contracts. Existing NextID roles remain visible and assignable. Declared planned permissions do not implement an operation or activate a service. No roles are automatically granted. Runtime scopes and each product remain authoritative.
+
+Client/web aliases are grouped under canonical module IDs while retaining raw client and role IDs for assignments/revocations. Portal roles no longer imply all-module access in the permission map. Role-to-module mismatches are rejected; assignment and revocation permissions are separate. Permanent-delete and cross-institution scope permissions are classified as high/critical risk. Approval workflow and timed grants are not implemented by this catalog.
+
+Use the institution command `bash harran.edu.tr/NextRole/run.sh up -d --build` from NextConfig. NextID institution initialization registers missing role definitions without changing existing user/group mappings. Verify service regressions with `cd service && python -m unittest -v test_catalog` in the supported dependency environment. Local validation: 10 service tests plus the shared 41-test frontend suite. Review before main merge or broader release.

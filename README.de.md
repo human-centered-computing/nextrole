@@ -41,3 +41,9 @@ Dieser Arbeitsbereich enthält nun ein eigenständiges Compose-Projekt. Die Ober
 Der NextRole-Dienstcode wurde aus der NextLife-Arbeitskopie des Nutzers nach `service/` migriert.
 
 Die Harran-Konfiguration wird ausschließlich in [NextConfig](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr) verwaltet. Verwenden Sie dessen `scripts/module.sh`. Siehe [Migrationsherkunft](https://github.com/human-centered-computing/nextlife-framework/blob/main/migration-provenance.json). Die lokalen SSO/API-Prüfungen vom 30. November 2026 wurden als erfolgreich gemeldet; keine Produktionsumstellung wird behauptet. Implementierung und lokales Compose-Projekt verbleiben derzeit im Framework; Quellcodeübertragung und Validierung sind gesonderte Arbeiten. Dieses Repository belegt keine lauffähige Bereitstellung.
+
+## Institution-wide module and permission catalog
+
+Der Katalog umfasst 36 Framework-Produkte und neun verwandte Arbeitsbereiche: 45 Module und 229 Berechtigungsdefinitionen. NextConfig stellt den schreibgeschützt eingebundenen Katalog über `NEXTROLE_AUTHORIZATION_CATALOG` bereit. Fünf Standardaktionen je Modul sowie explizite NextOrg-Bereichs-/Routing- und NextRole-Zuweisungs-/Widerrufsrechte sind definiert. Bestehende NextID-Rollen bleiben erhalten. Geplante Berechtigungen implementieren keine Aktion und aktivieren keinen Dienst. Keine automatische Rollenzuweisung.
+
+Web-Clients werden kanonischen Modulen zugeordnet; tatsächliche Client-/Rollen-IDs bleiben für Änderungen erhalten. Portalrollen bedeuten keinen allgemeinen Modulzugriff. Modulabweichungen werden abgelehnt; Zuweisung und Widerruf sind getrennt. Freigabeworkflow und zeitliche Vergabe sind nicht implementiert. Start aus NextConfig: `bash harran.edu.tr/NextRole/run.sh up -d --build`. Zehn Diensttests und 41 gemeinsame Frontendtests bestanden; Prüfung vor Main-Merge erforderlich.
