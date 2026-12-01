@@ -41,3 +41,9 @@ NextRole هو مساحة عمل تطبيق ضمن NextLife مخصصة لـتعر
 رُحّل كود خدمة NextRole من نسخة عمل NextLife الخاصة بالمستخدم إلى `service/`.
 
 تُحفظ إعدادات حران حصريًا في [NextConfig](https://github.com/human-centered-computing/nextconfig/tree/main/harran.edu.tr). استخدم المشغّل `scripts/module.sh`. راجع [مصدر الترحيل](https://github.com/human-centered-computing/nextlife-framework/blob/main/migration-provenance.json). أُبلغ عن نجاح فحوص SSO/API المحلية في 30 نوفمبر 2026؛ ولا يُدّعى تحويل نظام الإنتاج. يبقى التنفيذ ومشروع Compose المحلي حاليًا في إطار العمل؛ ويُعد نقل المصدر والتحقق منه عملاً منفصلاً. لا يدّعي هذا المستودع وجود نشر عامل.
+
+## Institution-wide module and permission catalog
+
+يشمل الكتالوج 45 وحدة و 229 تعريف صلاحية. يوفر NextConfig البيانات عبر `NEXTROLE_AUTHORIZATION_CATALOG`. تبقى أدوار NextID الحالية محفوظة. لا يعني تعريف صلاحية مخططة أن العملية منفذة أو الخدمة نشطة. لا تُمنح الأدوار تلقائياً.
+
+تبقى هوية العميل والدور محفوظة عند التجميع. صلاحيات الإسناد والإلغاء منفصلة. التشغيل من NextConfig: `bash harran.edu.tr/NextRole/run.sh up -d --build`. 11 service tests and 41 shared frontend tests pass. Independent review pending.

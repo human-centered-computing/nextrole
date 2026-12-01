@@ -10,6 +10,9 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 import jwt
+from module_catalog import load_catalog
+
+MODULES, PERMISSIONS = load_catalog()
 
 
 HOST = "0.0.0.0"
@@ -53,7 +56,7 @@ WRITE_ROLES = {
     "NEXTID_ADMIN",
     "NEXTID_ACCESS_MANAGER",
 }
-READ_ROLES = WRITE_ROLES | {"NEXTID_AUDITOR", "NEXTID_SUPPORT"}
+READ_ROLES = WRITE_ROLES | {"NEXTID_AUDITOR", "NEXTID_SUPPORT", "nextrole.view"}
 READ_GROUPS = {
     "/system/superadmins",
     "/system/admins",
@@ -245,7 +248,9 @@ class NextIdClient:
             "roleId": role["id"],
             "kind": kind,
             "containerId": role.get("containerId"),
-            "name": readable_role(raw_code),
+            "clientId": application_code if kind=="CLIENT" else None,
+            "enforcement": PERMISSIONS.get(raw_code,{}).get("enforcement","EXISTING"),
+            "name": PERMISSIONS.get(raw_code,{}).get("name") or readable_role(raw_code),
             "description": role.get("description") or f"{raw_code} NextID rolü",
             "applicationCode": application_for_role(raw_code, application_code),
             "applicationName": display_name(application_for_role(raw_code, application_code)),
@@ -258,11 +263,14 @@ nextid = NextIdClient()
 
 
 def risk_level(role_code):
+    if role_code in PERMISSIONS:return PERMISSIONS[role_code]["riskLevel"]
     if role_code in ROLE_RISK:
         return ROLE_RISK[role_code]
     normalized = role_code.upper()
     if "SUPERADMIN" in normalized or "REALM-ADMIN" in normalized:
         return "CRITICAL"
+    if normalized.endswith(".GLOBAL"):return "CRITICAL"
+    if normalized.endswith(".DELETE"):return "HIGH"
     if "ADMIN" in normalized or "MANAGE" in normalized or "ACCESS_MANAGER" in normalized:
         return "HIGH"
     if "AUDIT" in normalized or "APPROVE" in normalized or "SECURITY" in normalized:
@@ -275,19 +283,17 @@ def readable_role(code):
 
 
 def application_for_role(role_code, default="nextid"):
-    lower = role_code.lower()
-    if lower.startswith("nextlog."):
-        return "nextlog"
-    if lower.startswith("nextrole"):
-        return "nextrole"
-    if lower.startswith("nextid"):
-        return "nextid"
-    if lower.startswith("nextlife"):
-        return "nextlife"
-    return default
+    lower=role_code.lower()
+    for code in sorted(set(MODULES)|{"nextid","nextlife","nextlog","nextrole","nextorg","nextvoice","nextsupport"},key=len,reverse=True):
+        if lower==code or any(lower.startswith(code+boundary) for boundary in ['.','_','-']):return code
+    aliases={"formio":"nextform","minio":"nextstorage","superset":"nextview"}
+    if lower in aliases:return aliases[lower]
+    if default!=role_code:return application_for_role(default,default)
+    return aliases.get(default,default)
 
 
 def display_name(code):
+    if code in MODULES:return MODULES[code]["name"]
     special = {
         "nextid": "NextID",
         "nextlife": "NextLife",
@@ -378,7 +384,7 @@ def assignment_model(role, source, source_label, target_type, target_id, represe
         "kind": role["kind"],
         "roleId": representation["id"],
         "rawCode": role["rawCode"],
-        "clientCode": role["applicationCode"] if role["kind"] == "CLIENT" else "",
+        "clientCode": role.get("clientId", role["applicationCode"]) if role["kind"] == "CLIENT" else "",
     }
     assignment_id = base64.urlsafe_b64encode(json_bytes(payload)).decode().rstrip("=")
     return {
@@ -391,6 +397,7 @@ def assignment_model(role, source, source_label, target_type, target_id, represe
         "applicationCode": role["applicationCode"],
         "applicationName": role["applicationName"],
         "assignedAt": utc_iso(),
+        "enforcement": role.get("enforcement","EXISTING"),
         "riskLevel": role["riskLevel"],
         "approvalRequired": role["approvalRequired"],
     }
@@ -413,6 +420,7 @@ def permission_for_role(role):
         "source": role["source"],
         "sourceLabel": role["sourceLabel"],
         "riskLevel": role["riskLevel"],
+        "enforcement": role.get("enforcement","EXISTING"),
     }
 
 
@@ -423,10 +431,10 @@ def build_permission_map(target_type, target_id, target_label, target_subtitle, 
     for application in applications:
         app_roles = [
             role for role in all_roles
-            if role["applicationCode"] in {application["code"], "nextlife"}
+            if role["applicationCode"] == application["code"]
         ]
         permissions = [permission_for_role(role) for role in app_roles]
-        status = "ACTIVE" if app_roles else "NO_ACCESS"
+        status = ("LIMITED" if application.get("readiness")=="PLANNED" else "ACTIVE") if app_roles else "NO_ACCESS"
         application_access.append({
             **application,
             "status": status,
@@ -483,11 +491,14 @@ def access_label(roles):
 
 def application_catalog():
     _, clients, roles = nextid.catalog()
-    codes = {"nextid", "nextrole"}
-    codes.update(client["clientId"] for client in clients)
+    codes = set(MODULES) | {"nextid", "nextrole"}
+    codes.update(application_for_role(client["clientId"],client["clientId"]) for client in clients)
     codes.update(role["applicationCode"] for role in roles)
     return [
-        {"code": code, "name": display_name(code), "icon": icon_for(code)}
+        {"code": code, "name": display_name(code), "icon": icon_for(code),
+         "entryPath": MODULES.get(code,{}).get("entryPath","/"+code),
+         "readiness": MODULES.get(code,{}).get("readiness","DISCOVERED"),
+         "permissionDefinitions": MODULES.get(code,{}).get("permissions",[])}
         for code in sorted(codes, key=lambda value: (value != "nextid", value))
     ]
 
@@ -577,6 +588,7 @@ def role_catalog():
             "applicationName",
             "riskLevel",
             "approvalRequired",
+            "enforcement",
         )}
         for role in roles
     ]
@@ -654,6 +666,7 @@ def assignment_role(request, actor_username="nextrole"):
     role = next((item for item in roles if item["code"] == request["roleCode"]), None)
     if not role:
         raise ApiError(404, "NextID role not found")
+    if request["applicationCode"] != role["applicationCode"]:raise ApiError(400,"Role belongs to another module")
     representation = {
         "id": role["roleId"],
         "name": role["rawCode"],
@@ -667,7 +680,7 @@ def assignment_role(request, actor_username="nextrole"):
         mapping_path = f"{target_path}/{request['targetId']}/role-mappings/realm"
     else:
         client = next(
-            (item for item in clients if item["clientId"] == role["applicationCode"]),
+            (item for item in clients if item["clientId"] == role.get("clientId",role["applicationCode"])),
             None,
         )
         if not client:
@@ -704,6 +717,8 @@ def revoke_assignment(assignment_id, reason, actor_username="nextrole"):
         (
             item for item in roles
             if item["rawCode"] == payload["rawCode"] and item["kind"] == payload["kind"]
+            and (item["kind"]=="REALM" or item.get("clientId",item["applicationCode"])==payload.get("clientCode"))
+            and item["roleId"]==payload.get("roleId")
         ),
         None,
     )
@@ -890,7 +905,8 @@ class Handler(BaseHTTPRequestHandler):
         if not roles.intersection(READ_ROLES) and not groups.intersection(READ_GROUPS):
             raise ApiError(403, "NextRole read permission is required")
         if write:
-            if not roles.intersection(WRITE_ROLES) and not groups.intersection(WRITE_GROUPS):
+            operation="nextrole.assignment.revoke" if self.command=="DELETE" else "nextrole.assignment.assign"
+            if not roles.intersection(WRITE_ROLES | {operation}) and not groups.intersection(WRITE_GROUPS):
                 raise ApiError(403, "NextID access manager role is required")
         self.claims = claims
         return parsed.path, parse_qs(parsed.query)
