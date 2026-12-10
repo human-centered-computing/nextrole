@@ -2,9 +2,26 @@
 
 **NextLife-Modul.**
 
+**Sprache wählen:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Kurmancî](README.ku.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
 ![NextRole: Definiert Berechtigungsgrenzen](assets/module-cover.webp)
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+## Rolle in NextLife
+
+Legt fest, wer welche Handlungen in welchem Rahmen ausführen darf.
+
+### Umfang und Schutzmaßnahmen
+
+Berechtigungen gelten für bestimmte Ressourcen und Handlungen; sie können ablaufen oder widerrufen werden. Erstellung, Prüfung und Freigabe bei Bedarf trennen.
+
+## Zugehörige Module
+
+- [NextApproval](https://github.com/human-centered-computing/nextapproval/blob/main/README.de.md) · Dokumentiert die Entscheidung der befugten Person zur geprüften Projektfassung.
+- [NextAI](https://github.com/human-centered-computing/nextai/blob/main/README.de.md) · Gemeinsame Infrastruktur für Modelle und Werkzeuge. Sie prüft vor einer Handlung die Berechtigung und die erforderliche Freigabe.
+- [NextLog](https://github.com/human-centered-computing/nextlog/blob/main/README.de.md) · Protokolliert autorisierte Betriebs- und Sicherheitsereignisse. Ein Protokoll ist kein Nachweis eines Nutzens für Menschen.
+- [NextEthics](https://github.com/human-centered-computing/nextethics/blob/main/README.de.md) · Dokumentiert die von befugten Personen festgelegten ethischen Regeln und Schutzmaßnahmen.
+
+## Vorhandene Dokumentation
 
 > Implementierung und lokales Compose-Projekt verbleiben derzeit im Framework; Quellcodeübertragung und Validierung sind gesonderte Arbeiten. Dieses Repository belegt keine lauffähige Bereitstellung.
 >

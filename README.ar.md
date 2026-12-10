@@ -1,6 +1,31 @@
 # NextRole
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+**وحدة NextLife.**
+
+**اختر اللغة:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Kurmancî](README.ku.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
+![NextRole · وحدة NextLife](assets/module-cover.webp)
+
+## الدور في NextLife
+
+يحدد من يحق له تنفيذ كل إجراء، وضمن أي نطاق.
+
+### النطاق وتدابير الحماية
+
+يقتصر الإذن على الموارد والإجراءات المحددة، وقد تنتهي صلاحيته أو يُلغى. ويُفصل بين معدّ العمل والمراجع وصاحب الموافقة عند الحاجة.
+
+![NextRole · مخطط علاقات الوحدة](assets/module-relationships.shared.svg)
+
+*يعرض المخطط علاقات التصميم، ولا يثبت وجود تكامل تشغيلي.*
+
+## الوحدات ذات الصلة
+
+- [NextApproval](https://github.com/human-centered-computing/nextapproval/blob/main/README.ar.md) · يسجل قرار الشخص المخوّل بشأن نسخة المشروع التي خضعت للمراجعة.
+- [NextAI](https://github.com/human-centered-computing/nextai/blob/main/README.ar.md) · بنية تحتية مشتركة للنماذج والأدوات تتحقق من الصلاحيات والموافقات المطلوبة قبل تنفيذ الإجراءات.
+- [NextLog](https://github.com/human-centered-computing/nextlog/blob/main/README.ar.md) · يسجل الأحداث التشغيلية والأمنية المصرّح بها. والسجل ليس دليلًا على تحقق منفعة للناس.
+- [NextEthics](https://github.com/human-centered-computing/nextethics/blob/main/README.ar.md) · يوثّق القواعد الأخلاقية وتدابير الحماية التي يحددها أشخاص مخوّلون.
+
+## الوثائق الحالية
 
 > يبقى التنفيذ ومشروع Compose المحلي حاليًا في إطار العمل؛ ويُعد نقل المصدر والتحقق منه عملاً منفصلاً. لا يدّعي هذا المستودع وجود نشر عامل.
 >

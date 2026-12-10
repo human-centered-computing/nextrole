@@ -2,9 +2,26 @@
 
 **NextLife module.**
 
+**Read in:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Kurmancî](README.ku.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
 ![NextRole: Defines scoped permissions](assets/module-cover.webp)
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+## Role in NextLife
+
+Defines who may do what and within which scope.
+
+### Scope and safeguards
+
+Grants are limited to named resources and actions and may expire or be revoked. Separate the author, reviewer and approver where required.
+
+## Related modules
+
+- [NextApproval](https://github.com/human-centered-computing/nextapproval/blob/main/README.md) · Records an authorized human decision for the reviewed project revision.
+- [NextAI](https://github.com/human-centered-computing/nextai/blob/main/README.md) · Shared infrastructure for models and tools; it checks authorization and required approval before actions.
+- [NextLog](https://github.com/human-centered-computing/nextlog/blob/main/README.md) · Records authorized operational and security events. A log does not prove human benefit.
+- [NextEthics](https://github.com/human-centered-computing/nextethics/blob/main/README.md) · Documents ethical rules and safeguards set by authorized people.
+
+## Existing documentation
 
 > Product source and Docker packaging now live in this repository. Harran deployment configuration is loaded from NextConfig; Framework owns the specification. Local domain validation is recorded in the deployment runbook.
 >

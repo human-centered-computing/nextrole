@@ -2,9 +2,26 @@
 
 **NextLife modülü.**
 
+**Dil seçimi:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Kurmancî](README.ku.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
 ![NextRole: Yetkinin kapsamını tanımlar](assets/module-cover.webp)
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
+## NextLife’taki görevi
+
+Kimin, hangi işlemi, hangi yetki sınırları içinde yapabileceğini tanımlar.
+
+### Kapsam ve güvenceler
+
+Yetki belirli kaynak ve işlemlerle sınırlıdır; süresi dolabilir veya geri alınabilir. Gerektiğinde hazırlayan, inceleyen ve onaylayan kişiler farklı olmalıdır.
+
+## İlgili modüller
+
+- [NextApproval](https://github.com/human-centered-computing/nextapproval/blob/main/README.tr.md) · Yetkili insanın kararını incelenen proje sürümüyle ilişkilendirerek kaydeder.
+- [NextAI](https://github.com/human-centered-computing/nextai/blob/main/README.tr.md) · Ortak model ve araç altyapısıdır. İşlem öncesinde yetkiyi ve gereken onayı denetler.
+- [NextLog](https://github.com/human-centered-computing/nextlog/blob/main/README.tr.md) · İzin verilen işlem ve güvenlik olaylarını kaydeder. Kayıt, tek başına insan faydasının kanıtı değildir.
+- [NextEthics](https://github.com/human-centered-computing/nextethics/blob/main/README.tr.md) · Yetkili insanların belirlediği etik kuralları ve koruyucu önlemleri belgeler.
+
+## Mevcut dokümantasyon
 
 > Uygulama kodu ve Docker dosyaları bu bağımsız ürün deposundadır. NextRole yerel olarak https://nextrole.harran.edu.tr adresinde çalışır; ortak NextID girişi ve korumalı servis erişimi doğrulanmıştır.
 >
