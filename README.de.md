@@ -1,6 +1,8 @@
 # NextRole
 
-![Next Role: Definiert Berechtigungsgrenzen](assets/module-cover.webp)
+**NextLife-Modul.**
+
+![NextRole: Definiert Berechtigungsgrenzen](assets/module-cover.webp)
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
@@ -12,7 +14,7 @@
 
 ## Rolle in NextLife
 
-![Next Role: Definiert Berechtigungsgrenzen. Berechtigungsumfang zur Prüfung.](assets/module-relationships.de.svg)
+![NextRole: Definiert Berechtigungsgrenzen. Berechtigungsumfang zur Prüfung.](assets/module-relationships.de.svg)
 
 ## Repository und Modulabhängigkeiten
 

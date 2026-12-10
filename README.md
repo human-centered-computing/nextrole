@@ -1,6 +1,8 @@
 # NextRole
 
-![Next Role: Defines scoped permissions](assets/module-cover.webp)
+**NextLife module.**
+
+![NextRole: Defines scoped permissions](assets/module-cover.webp)
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
@@ -12,7 +14,7 @@
 
 ## Place in NextLife
 
-![Next Role: Defines scoped permissions. Permission scope for checks.](assets/module-relationships.en.svg)
+![NextRole: Defines scoped permissions. Permission scope for checks.](assets/module-relationships.en.svg)
 
 ## Repository and module dependencies
 

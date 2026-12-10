@@ -1,6 +1,8 @@
 # NextRole
 
-![Next Role: Yetkinin kapsamını tanımlar](assets/module-cover.webp)
+**NextLife modülü.**
+
+![NextRole: Yetkinin kapsamını tanımlar](assets/module-cover.webp)
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
@@ -12,7 +14,7 @@
 
 ## NextLife içindeki konumu
 
-![Next Role: Yetkinin kapsamını tanımlar. Denetlenecek yetki kapsamı.](assets/module-relationships.tr.svg)
+![NextRole: Yetkinin kapsamını tanımlar. Denetlenecek yetki kapsamı.](assets/module-relationships.tr.svg)
 
 ## Depo ve modül bağımlılıkları
 
