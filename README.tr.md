@@ -1,5 +1,7 @@
 # NextRole
 
+![Next Role: Yetkinin kapsamını tanımlar](assets/module-cover.webp)
+
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 > Uygulama kodu ve Docker dosyaları bu bağımsız ürün deposundadır. NextRole yerel olarak https://nextrole.harran.edu.tr adresinde çalışır; ortak NextID girişi ve korumalı servis erişimi doğrulanmıştır.
@@ -7,6 +9,10 @@
 > [Kaynak tanım](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextRole/README.tr.md) · [Planlama ve analiz](https://github.com/human-centered-computing/nextroadmap/tree/main/NextRole)
 
 > **Yerelleştirme standardı:** İngilizce esas, varsayılan ve yedek dildir; Almanca, Türkçe ve Arapça zorunlu seçilebilir çevirilerdir. Mevcut ek diller korunabilir. Bkz. [HCC politikası](https://github.com/human-centered-computing/.github/blob/main/POLICIES.md#10-multilingual-and-universal-design).
+
+## NextLife içindeki konumu
+
+![Next Role: Yetkinin kapsamını tanımlar. Denetlenecek yetki kapsamı.](assets/module-relationships.tr.svg)
 
 ## Depo ve modül bağımlılıkları
 

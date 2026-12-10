@@ -1,5 +1,7 @@
 # NextRole
 
+![Next Role: Defines scoped permissions](assets/module-cover.webp)
+
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
 > Product source and Docker packaging now live in this repository. Harran deployment configuration is loaded from NextConfig; Framework owns the specification. Local domain validation is recorded in the deployment runbook.
@@ -7,6 +9,10 @@
 > [Source specification](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextRole/README.md) · [Planning and analysis](https://github.com/human-centered-computing/nextroadmap/tree/main/NextRole)
 
 > **Localization standard:** English is the canonical, default and fallback language; German, Turkish and Arabic are required selectable translations. Existing additional languages may be retained. See [HCC policy](https://github.com/human-centered-computing/.github/blob/main/POLICIES.md#10-multilingual-and-universal-design).
+
+## Place in NextLife
+
+![Next Role: Defines scoped permissions. Permission scope for checks.](assets/module-relationships.en.svg)
 
 ## Repository and module dependencies
 
