@@ -2,6 +2,8 @@
 
 # NextRole
 
+[İş akışı ve algoritma](docs/WORKFLOW.tr.md)
+
 **NextLife modülü.**
 
 ![NextRole: Yetkinin kapsamını tanımlar](assets/module-cover.webp)

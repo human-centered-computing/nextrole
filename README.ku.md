@@ -2,6 +2,8 @@
 
 # NextRole
 
+[Herikîna kar û algorîtma (Îngilîzî)](docs/WORKFLOW.md)
+
 **Modûla NextLife.**
 
 ![NextRole · Modûla NextLife](assets/module-cover.webp)
