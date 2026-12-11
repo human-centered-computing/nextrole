@@ -74,4 +74,37 @@ class CatalogTests(unittest.TestCase):
     handler.command='DELETE' if allowed=='assign' else 'POST'
     with self.assertRaises(server.ApiError) as error:server.Handler.authorized_request(handler,write=True)
     self.assertEqual(error.exception.status,403)
+class MonitorPilotDecisionTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):
+  from cryptography.hazmat.primitives.asymmetric import rsa
+  cls.key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+
+ def decision(self, **claims):
+  from time import time
+  import jwt
+  now=int(time())
+  payload={"sub":"synthetic-user","iss":server.ISSUER,"aud":"nextmonitor-api",
+           "iat":now,"exp":now+60,"typ":"Bearer","azp":"nextlife-web",
+           "realm_access":{"roles":["nextmonitor.lifecycle.test"]}}
+  payload.update(claims)
+  token=jwt.encode(payload,self.key,algorithm="RS256")
+  with patch.object(server.JWKS_CLIENT,'get_signing_key_from_jwt',return_value=Mock(key=self.key.public_key())):
+   return server.nextid.authorize_monitor_pilot(token)
+
+ def test_explicit_audience_and_permission(self):
+  self.assertEqual(self.decision(),{"permitted":True,"permission":"nextmonitor.lifecycle.test"})
+
+ def test_view_and_administrative_roles_are_not_a_write_grant(self):
+  for roles in (["nextmonitor.view"],["NEXTID_SUPERADMIN","nextrole.assignment.assign"],[]):
+   with self.assertRaises(server.ApiError) as e:
+    self.decision(realm_access={"roles":roles})
+   self.assertEqual(e.exception.status,403)
+
+ def test_wrong_audience_issuer_token_type_or_client_is_rejected(self):
+  for wrong in ({"aud":"other"},{"iss":"https://other.invalid"},{"typ":"ID"},{"azp":"other"},{"exp":1}):
+   with self.assertRaises(server.ApiError) as e:
+    self.decision(**wrong)
+   self.assertEqual(e.exception.status,401)
+
 if __name__=='__main__':unittest.main()

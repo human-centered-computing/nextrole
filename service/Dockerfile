@@ -3,7 +3,7 @@ FROM python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15d
 WORKDIR /app
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
-COPY server.py /app/server.py
+COPY server.py module_catalog.py /app/
 
 EXPOSE 8096
 HEALTHCHECK --interval=15s --timeout=5s --retries=5 --start-period=10s \
