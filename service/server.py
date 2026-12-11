@@ -42,6 +42,11 @@ ROLE_RISK = {
     "manage-users": "HIGH",
     "manage-realm": "CRITICAL",
 }
+MONITOR_PILOT_PERMISSION = "nextmonitor.lifecycle.test"
+MONITOR_PILOT_AUDIENCE = "nextmonitor-api"
+MONITOR_PORTAL_CLIENT = "nextlife-web"
+MONITOR_PILOT_DECISION = "/api/nextrole/nextmonitor/pilot/decision"
+
 IGNORED_CLIENTS = {
     "account",
     "account-console",
@@ -185,6 +190,24 @@ class NextIdClient:
             raise ApiError(401, "Bearer token has expired") from error
         except jwt.InvalidTokenError as error:
             raise ApiError(401, "Invalid identity bearer token") from error
+
+    def authorize_monitor_pilot(self, token):
+        """Explicit, non-administrative write decision for the local test operator."""
+        try:
+            signing_key = JWKS_CLIENT.get_signing_key_from_jwt(token)
+            claims = jwt.decode(token, signing_key.key, algorithms=["RS256"],
+                                issuer=ISSUER, audience=MONITOR_PILOT_AUDIENCE,
+                                options={"require": ["sub", "iss", "aud", "exp", "iat"]})
+        except (jwt.InvalidTokenError, jwt.PyJWKClientError) as error:
+            raise ApiError(401, "Invalid NextMonitor identity token") from error
+        if (claims.get("azp") != MONITOR_PORTAL_CLIENT or claims.get("typ") != "Bearer"
+                or not isinstance(claims.get("sub"), str) or not claims["sub"]):
+            raise ApiError(401, "Wrong NextMonitor identity token")
+        realm = claims.get("realm_access")
+        roles = realm.get("roles") if isinstance(realm, dict) else None
+        if not isinstance(roles, list) or MONITOR_PILOT_PERMISSION not in roles:
+            raise ApiError(403, "Explicit NextMonitor test permission is required")
+        return {"permitted": True, "permission": MONITOR_PILOT_PERMISSION}
 
     def catalog(self, force=False):
         if not force and self.catalog_expires_at > time.time():
@@ -818,6 +841,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         try:
+            if self.path == MONITOR_PILOT_DECISION:
+                authorization = self.headers.get_all("Authorization", [])
+                if len(authorization) != 1 or not authorization[0].startswith("Bearer "):
+                    raise ApiError(401, "Bearer token is required")
+                token = authorization[0].removeprefix("Bearer ")
+                if not token or len(token) > 8192 or any(char.isspace() for char in token):
+                    raise ApiError(401, "Invalid NextMonitor identity token")
+                return self.send_json(200, nextid.authorize_monitor_pilot(token))
             path, query = self.authorized_request()
             if path == "/health":
                 return self.send_json(200, {"status": "ok", "realm": REALM, "issuer": ISSUER})
