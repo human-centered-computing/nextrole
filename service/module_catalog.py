@@ -18,6 +18,7 @@ def load_catalog():
             role=permission['code']
             if not role.startswith(code+'.') or role in permissions:raise ValueError('Invalid permission scope')
             if permission['riskLevel'] not in {'LOW','MEDIUM','HIGH','CRITICAL'}:raise ValueError('Invalid risk')
-            if permission['enforcement'] not in {'IMPLEMENTED','PLANNED'}:raise ValueError('Invalid enforcement state')
+            # UI_ONLY describes presentation; this catalog does not grant or enforce roles.
+            if permission['enforcement'] not in {'IMPLEMENTED','PLANNED','UI_ONLY'}:raise ValueError('Invalid enforcement state')
             permissions[role]=permission
     return modules,permissions
