@@ -65,6 +65,16 @@ class CatalogTests(unittest.TestCase):
   role=server.nextid._role_model({'id':'planned','name':'nextledger.delete'},'REALM','nextid','NextID')
   with patch.object(server.nextid,'catalog',return_value=([],[],[role])):
    self.assertEqual(server.role_catalog()[0]['enforcement'],'PLANNED')
+ def test_ui_only_is_preserved_and_unknown_enforcement_is_rejected(self):
+  data={'schemaVersion':1,'modules':[{'code':'nextethics','permissions':[{'code':'nextethics.view','riskLevel':'LOW','enforcement':'UI_ONLY'}]}]}
+  target=Path(fixture.name)/'ui-only.json'
+  target.write_text(json.dumps(data))
+  with patch.dict(os.environ,{'NEXTROLE_AUTHORIZATION_CATALOG':str(target)}):
+   _,permissions=load_catalog()
+   self.assertEqual(permissions['nextethics.view']['enforcement'],'UI_ONLY')
+   data['modules'][0]['permissions'][0]['enforcement']='UNKNOWN'
+   target.write_text(json.dumps(data))
+   with self.assertRaisesRegex(ValueError,'Invalid enforcement state'):load_catalog()
  def test_assign_and_revoke_permissions_are_separate(self):
   handler=object.__new__(server.Handler);handler.path='/api/nextrole/assignments';handler.headers={'Authorization':'Bearer synthetic'}
   for allowed in ['assign','revoke']:
