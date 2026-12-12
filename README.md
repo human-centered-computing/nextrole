@@ -98,3 +98,23 @@ The institution authorization catalog now lists all 36 Framework products plus n
 Client/web aliases are grouped under canonical module IDs while retaining raw client and role IDs for assignments/revocations. Portal roles no longer imply all-module access in the permission map. Role-to-module mismatches are rejected; assignment and revocation permissions are separate. Permanent-delete and cross-institution scope permissions are classified as high/critical risk. Approval workflow and timed grants are not implemented by this catalog.
 
 Use the institution command `bash harran.edu.tr/NextRole/run.sh up -d --build` from NextConfig. NextID institution initialization registers missing role definitions without changing existing user/group mappings. Verify service regressions with `cd service && python -m unittest -v test_catalog` in the supported dependency environment. Local validation: 11 service tests plus the shared 41-test frontend suite. Review before main merge or broader release.
+
+## How a role request is handled
+
+```mermaid
+flowchart TD
+    A["Receive a NextRole request"] --> H{"Health check?"}
+    H -->|Yes| OK["Report service health"]
+    H -->|No| B["Validate the NextID identity"]
+    B --> C{"Has read permission?"}
+    C -->|No| X["Reject the request"]
+    C -->|Yes| D{"Read or change?"}
+    D -->|Read| E["Return the requested roles or assignments"]
+    D -->|Change| F{"Has the required write permission?"}
+    F -->|No| X
+    F -->|Yes| G["Validate and apply the assignment change"]
+```
+
+[Server](service/server.py) · [Catalog and authorization tests](service/test_catalog.py)
+
+This diagram describes the implementation in this repository. It is not a deployment or browser acceptance claim.
