@@ -1,0 +1,80 @@
+name: Publish verified NextRole candidate (no deployment)
+
+on:
+  push:
+    branches: [ci/harran-nextrole-image-candidate]
+    paths: [.github/workflows/publish-nextrole-candidate.yml]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      packages: write
+    env:
+      SOURCE: 10ceb9ff5f96d5ea06516fc8b3018c40eb14613a
+      VERIFY_RUN: "48921467540"
+      IMAGE: ghcr.io/human-centered-computing/nextrole
+    steps:
+      - name: Fetch exact verified artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: nextrole-review-10ceb9ff5f96
+          github-token: ${{ github.token }}
+          repository: human-centered-computing/nextrole
+          run-id: 48921467540
+          path: verified
+      - name: Verify and load previously tested bits
+        run: |
+          set -euo pipefail
+          (cd verified && sha256sum -c nextrole-candidate.sha256)
+          docker load < verified/nextrole-candidate.tar.gz
+          test "$(docker image inspect "nextrole-review:$SOURCE" --format '{{.Os}}/{{.Architecture}}')" = linux/amd64
+          test "$(docker image inspect "nextrole-review:$SOURCE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$SOURCE"
+          test "$(docker image inspect "nextrole-review:$SOURCE" --format '{{index .Config.Labels "org.opencontainers.image.source"}}')" = https://github.com/human-centered-computing/nextrole
+      - name: Push immutable candidate tag and verify exact digest
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          anon_url='https://ghcr.io/token?service=ghcr.io&scope=repository:human-centered-computing/nextrole:pull'
+          anon_check() {
+            status="$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' "$anon_url")"
+            case "$status" in 401|403) printf 'Anonymous access denied: HTTP %s\n' "$status";;
+              *) printf 'Unexpected anonymous access status: HTTP %s\n' "$status" >&2; return 1;;
+            esac
+          }
+          anon_check
+          meta="$(mktemp)"
+          trap 'rm -f "$meta"; docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          status="$(curl --silent --show-error --max-time 15 --output "$meta" --write-out '%{http_code}' \
+            -H "Authorization: Bearer $GHCR_TOKEN" \
+            https://api.github.com/orgs/human-centered-computing/packages/container/nextrole)"
+          case "$status" in
+            200) jq -e '.visibility == "private"' "$meta" >/dev/null ;;
+            403|404) printf 'Authenticated visibility metadata not accessible (HTTP %s); anonymous access independently denied.\n' "$status" ;;
+            *) echo 'Package visibility check blocked.' >&2; exit 1 ;;
+          esac
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          ref="$IMAGE:candidate-${SOURCE:0:12}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          if docker buildx imagetools inspect "$ref" >/dev/null 2>&1; then
+            echo "Candidate tag already exists; refusing overwrite." >&2
+            exit 1
+          fi
+          old_id="$(docker image inspect "nextrole-review:$SOURCE" --format '{{.Id}}')"
+          docker tag "nextrole-review:$SOURCE" "$ref"
+          docker push "$ref" | tee push.log
+          digest="$(sed -n 's/.*digest: \(sha256:[a-f0-9]\{64\}\).*/\1/p' push.log | sort -u)"
+          if [[ ! "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then echo "Registry digest unavailable" >&2; exit 1; fi
+          pinned="$IMAGE@$digest"
+          docker pull --platform linux/amd64 "$pinned"
+          test "$(docker image inspect "$pinned" --format '{{.Id}}')" = "$old_id"
+          test "$(docker image inspect "$pinned" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$SOURCE"
+          anon_check
+          printf 'Verified immutable candidate: %s\nLocked corresponding code and license: https://github.com/human-centered-computing/nextrole/tree/%s\nTested artifact workflow: https://github.com/human-centered-computing/nextrole/actions/runs/%s\n' "$pinned" "$SOURCE" "$VERIFY_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
