@@ -1,0 +1,60 @@
+name: Verify published NextRole candidate without writes
+
+on:
+  push:
+    branches: [ci/harran-nextrole-image-candidate]
+    paths: [.github/workflows/verify-published-nextrole-candidate.yml]
+
+permissions:
+  actions: read
+  packages: read
+
+jobs:
+  assert-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nextrole-review-10ceb9ff5f96
+          github-token: ${{ github.token }}
+          repository: human-centered-computing/nextrole
+          run-id: 48921467540
+          path: verified
+      - name: Verify canonical digest, config and complete ordered layer IDs
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source_sha=10ceb9ff5f96d5ea06516fc8b3018c40eb14613a
+          image=ghcr.io/human-centered-computing/nextrole
+          digest=sha256:0345f5f341d4641551254d85d772d7fe8f044ef63b8dc23569f4de20a3ad7ac3
+          pinned="$image@$digest"
+          trial=$(mktemp -d)
+          trap 'rm -rf "$trial"; docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          (cd verified && sha256sum -c nextrole-candidate.sha256)
+          docker load < verified/nextrole-candidate.tar.gz
+          docker image inspect "nextrole-review:$source_sha" > "$trial/reference.json"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull --platform linux/amd64 "$pinned"
+          docker image inspect "$pinned" > "$trial/published.json"
+          for inp in reference published; do
+            jq -e --arg rev "$source_sha" '.[0] | .Architecture=="amd64" and .Os=="linux" and .Config.Labels["org.opencontainers.image.revision"]==$rev and .Config.Labels["org.opencontainers.image.source"]=="https://github.com/human-centered-computing/nextrole"' "$trial/$inp.json" >/dev/null
+            jq -S '.[0] | {Os, Architecture, Variant, Created, Author, Config, RootFS}' "$trial/$inp.json" > "$trial/$inp.fields.json"
+          done
+          cmp -s "$trial/reference.fields.json" "$trial/published.fields.json" || {
+            echo 'Published config or ordered layer IDs differ; do not use this candidate' >&2
+            exit 1
+          }
+          echo "Verified candidate has exact tested image config, ordered layers and source revision."
+          status=$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}'             'https://ghcr.io/token?service=ghcr.io&scope=repository:human-centered-computing/nextrole:pull')
+          case "$status" in 401|403) echo "Anonymous pull remains denied: HTTP $status";;
+            *) echo "Unexpected anonymous pull status: HTTP $status" >&2; exit 1;;
+          esac
+          status=$(curl --silent --show-error --max-time 15 --output "$trial/package.json" --write-out '%{http_code}'             -H "Authorization: Bearer $GHCR_TOKEN"             https://api.github.com/orgs/human-centered-computing/packages/container/nextrole)
+          case "$status" in
+            200) jq -e '.visibility == "private"' "$trial/package.json" >/dev/null; echo "Package metadata confirms private visibility";;
+            403|404) echo "Package visibility metadata is not accessible; anonymous pull denial verified";;
+            *) echo 'Package visibility check blocked.' >&2; exit 1 ;;
+          esac
+          printf '%s\n' "$pinned"
