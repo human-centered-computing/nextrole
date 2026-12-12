@@ -2,6 +2,8 @@
 
 # NextRole
 
+[Workflow and algorithm](docs/WORKFLOW.md)
+
 **NextLife module.**
 
 ![NextRole: Defines scoped permissions](assets/module-cover.webp)

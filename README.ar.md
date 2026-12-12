@@ -2,6 +2,8 @@
 
 # NextRole
 
+[سير العمل والخوارزمية (بالإنجليزية)](docs/WORKFLOW.md)
+
 **وحدة NextLife.**
 
 ![NextRole · وحدة NextLife](assets/module-cover.webp)

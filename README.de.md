@@ -2,6 +2,8 @@
 
 # NextRole
 
+[Ablauf und Algorithmus (Englisch)](docs/WORKFLOW.md)
+
 **NextLife-Modul.**
 
 ![NextRole: Definiert Berechtigungsgrenzen](assets/module-cover.webp)
