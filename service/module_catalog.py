@@ -3,6 +3,9 @@ import json
 import os
 from pathlib import Path
 
+# Catalog labels are metadata; authorization still comes from NextID claims.
+ENFORCEMENT_STATES = frozenset({'IMPLEMENTED', 'PLANNED', 'UI_ONLY'})
+
 def load_catalog():
     filename=os.getenv('NEXTROLE_AUTHORIZATION_CATALOG','')
     if not filename:return {},{}
@@ -18,6 +21,6 @@ def load_catalog():
             role=permission['code']
             if not role.startswith(code+'.') or role in permissions:raise ValueError('Invalid permission scope')
             if permission['riskLevel'] not in {'LOW','MEDIUM','HIGH','CRITICAL'}:raise ValueError('Invalid risk')
-            if permission['enforcement'] not in {'IMPLEMENTED','PLANNED'}:raise ValueError('Invalid enforcement state')
+            if permission['enforcement'] not in ENFORCEMENT_STATES:raise ValueError('Invalid enforcement state')
             permissions[role]=permission
     return modules,permissions
