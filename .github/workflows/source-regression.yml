@@ -1,7 +1,7 @@
 name: NextRole source regression
 on:
   pull_request:
-    paths: ['service/**', '.github/workflows/source-regression.yml']
+    paths: ['service/**', 'README.md', '.github/workflows/source-regression.yml']
 permissions:
   contents: read
 jobs:
