@@ -69,7 +69,7 @@ jobs:
           fi
           old_id="$(docker image inspect "nextrole-review:$SOURCE" --format '{{.Id}}')"
           docker tag "nextrole-review:$SOURCE" "$ref"
-          docker push "$ref" | tee push.log
+          docker image push --platform linux/amd64 "$ref" | tee push.log
           digest="$(sed -n 's/.*digest: \(sha256:[a-f0-9]\{64\}\).*/\1/p' push.log | sort -u)"
           if [[ ! "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then echo "Registry digest unavailable" >&2; exit 1; fi
           pinned="$IMAGE@$digest"
