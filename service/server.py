@@ -46,6 +46,13 @@ MONITOR_PILOT_PERMISSION = "nextmonitor.lifecycle.test"
 MONITOR_PILOT_AUDIENCE = "nextmonitor-api"
 MONITOR_PORTAL_CLIENT = "nextlife-web"
 MONITOR_PILOT_DECISION = "/api/nextrole/nextmonitor/pilot/decision"
+MONITOR_INSTALLED_DECISION = "/api/nextrole/nextmonitor/installed/decision"
+MONITOR_INSTALLED_ENABLED = os.getenv("NEXTROLE_ENABLE_INSTALLED_MONITOR") == "true"
+MONITOR_INSTALLED_PERMISSION = "nextmonitor.lifecycle.manage"
+MONITOR_INSTALLED_AUDIENCE = "nextmonitor-installed-api"
+MONITOR_INSTALLED_TARGETS = frozenset({"nextai", "nextcontribution", "nextorg", "nextproject",
+                                      "nextresult", "nextvoice", "nextshield", "nextledger"})
+MONITOR_INSTALLED_ACTIONS = frozenset({"status", "start", "stop"})
 
 IGNORED_CLIENTS = {
     "account",
@@ -208,6 +215,29 @@ class NextIdClient:
         if not isinstance(roles, list) or MONITOR_PILOT_PERMISSION not in roles:
             raise ApiError(403, "Explicit NextMonitor test permission is required")
         return {"permitted": True, "permission": MONITOR_PILOT_PERMISSION}
+
+    def authorize_monitor_installed(self, token, module, action):
+        if not MONITOR_INSTALLED_ENABLED:
+            raise ApiError(404, "Endpoint not found")
+        if (not isinstance(module, str) or module not in MONITOR_INSTALLED_TARGETS
+                or not isinstance(action, str) or action not in MONITOR_INSTALLED_ACTIONS):
+            raise ApiError(400, "Invalid installed lifecycle target or action")
+        try:
+            signing_key = JWKS_CLIENT.get_signing_key_from_jwt(token)
+            claims = jwt.decode(token, signing_key.key, algorithms=["RS256"], issuer=ISSUER,
+                                audience=MONITOR_INSTALLED_AUDIENCE,
+                                options={"require": ["sub", "iss", "aud", "exp", "iat"]})
+        except (jwt.InvalidTokenError, jwt.PyJWKClientError) as error:
+            raise ApiError(401, "Invalid installed lifecycle identity token") from error
+        if (claims.get("azp") != MONITOR_PORTAL_CLIENT or claims.get("typ") != "Bearer"
+                or not isinstance(claims.get("sub"), str) or not claims["sub"]):
+            raise ApiError(401, "Wrong installed lifecycle identity token")
+        realm = claims.get("realm_access")
+        roles = realm.get("roles") if isinstance(realm, dict) else None
+        scoped = f"nextmonitor.lifecycle.{module}.{action}"
+        if not isinstance(roles, list) or not all(role in roles for role in (MONITOR_INSTALLED_PERMISSION, scoped)):
+            raise ApiError(403, "Explicit installed lifecycle permission and target scope are required")
+        return {"permitted": True, "permission": MONITOR_INSTALLED_PERMISSION, "module": module, "action": action}
 
     def catalog(self, force=False):
         if not force and self.catalog_expires_at > time.time():
@@ -849,6 +879,25 @@ class Handler(BaseHTTPRequestHandler):
                 if not token or len(token) > 8192 or any(char.isspace() for char in token):
                     raise ApiError(401, "Invalid NextMonitor identity token")
                 return self.send_json(200, nextid.authorize_monitor_pilot(token))
+            route = urlparse(self.path)
+            if route.path == MONITOR_INSTALLED_DECISION:
+                if not MONITOR_INSTALLED_ENABLED:
+                    raise ApiError(404, "Endpoint not found")
+                if len(route.query) > 192 or route.fragment:
+                    raise ApiError(400, "Invalid installed lifecycle request")
+                try:
+                    query = parse_qs(route.query, keep_blank_values=True, strict_parsing=True, max_num_fields=2)
+                except ValueError as error:
+                    raise ApiError(400, "Invalid installed lifecycle request") from error
+                if set(query) != {"module", "action"} or any(len(values) != 1 for values in query.values()):
+                    raise ApiError(400, "Exactly one module and action are required")
+                authorization = self.headers.get_all("Authorization", [])
+                if len(authorization) != 1 or not authorization[0].startswith("Bearer "):
+                    raise ApiError(401, "Bearer token is required")
+                token = authorization[0].removeprefix("Bearer ")
+                if not token or len(token) > 8192 or any(char.isspace() for char in token):
+                    raise ApiError(401, "Invalid installed lifecycle identity token")
+                return self.send_json(200, nextid.authorize_monitor_installed(token, query["module"][0], query["action"][0]))
             path, query = self.authorized_request()
             if path == "/health":
                 return self.send_json(200, {"status": "ok", "realm": REALM, "issuer": ISSUER})
