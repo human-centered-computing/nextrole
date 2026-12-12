@@ -1,0 +1,76 @@
+name: Build Harran-compatible NextRole product candidate (no deployment)
+
+on:
+  push:
+    branches: [ci/harran-nextrole-image-candidate]
+    paths: [.github/workflows/nextrole-image-candidate.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      revision: ${{ steps.source.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 10ceb9ff5f96d5ea06516fc8b3018c40eb14613a
+          persist-credentials: false
+      - name: Assert locked public-only source
+        id: source
+        run: |
+          set -euo pipefail
+          expected=10ceb9ff5f96d5ea06516fc8b3018c40eb14613a
+          test "$(git rev-parse HEAD)" = "$expected"
+          echo "revision=$expected" >> "$GITHUB_OUTPUT"
+      - name: Assemble exact source without institutional config
+        run: |
+          set -euo pipefail
+          locked=10ceb9ff5f96d5ea06516fc8b3018c40eb14613a
+          src=$(mktemp -d)
+          trap 'rm -rf "$src"' EXIT
+          git archive "$locked" Dockerfile .dockerignore service | tar -x -C "$src"
+          docker build --platform linux/amd64 \
+            --label "org.opencontainers.image.revision=$locked" \
+            --tag nextrole-review:"$locked" "$src"
+      - name: Run catalog tests with read-only synthetic bind and no network
+        run: |
+          locked=10ceb9ff5f96d5ea06516fc8b3018c40eb14613a
+          docker run --rm --network none \
+            --env NEXTROLE_NEXTID_REALM=synthetic-nextrole-test \
+            --env NEXTROLE_ISSUER_URI=https://identity.invalid/realms/synthetic-nextrole-test \
+            --mount "type=bind,source=$PWD/service/test_catalog.py,target=/app/test_catalog.py,readonly" \
+            nextrole-review:"$locked" python -m unittest -v test_catalog
+      - name: Smoke-test real container entrypoint without network
+        run: |
+          set -euo pipefail
+          locked=10ceb9ff5f96d5ea06516fc8b3018c40eb14613a
+          cid=$(docker run --detach --network none \
+            --env NEXTROLE_NEXTID_REALM=synthetic-nextrole-test \
+            --env NEXTROLE_ISSUER_URI=https://identity.invalid/realms/synthetic-nextrole-test \
+            nextrole-review:"$locked")
+          trap 'docker rm -f "$cid" >/dev/null' EXIT
+          for attempt in $(seq 1 20); do
+            if docker exec "$cid" wget -qO /dev/null http://127.0.0.1:8096/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Preserve reviewed image as a short-lived CI artifact
+        run: |
+          set -euo pipefail
+          locked=10ceb9ff5f96d5ea06516fc8b3018c40eb14613a
+          docker save nextrole-review:"$locked" | gzip -1 > nextrole-candidate.tar.gz
+          sha256sum nextrole-candidate.tar.gz > nextrole-candidate.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextrole-review-10ceb9ff5f96
+          path: |
+            nextrole-candidate.tar.gz
+            nextrole-candidate.sha256
+          retention-days: 3
+          if-no-files-found: error
