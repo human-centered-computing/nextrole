@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextcollect",
+  "roles": [
+    {
+      "code": "nextcollect.view",
+      "name": "View NextCollect",
+      "description": "View records within the authorized NextCollect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcollect.create",
+      "name": "Create NextCollect",
+      "description": "Create records within the authorized NextCollect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcollect.update",
+      "name": "Update NextCollect",
+      "description": "Update records within the authorized NextCollect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcollect.deactivate",
+      "name": "Deactivate / reactivate NextCollect",
+      "description": "Deactivate / reactivate records within the authorized NextCollect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcollect.delete",
+      "name": "Permanently delete NextCollect",
+      "description": "Permanently delete records within the authorized NextCollect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextagora",
+  "roles": [
+    {
+      "code": "nextagora.view",
+      "name": "View NextAgora",
+      "description": "View records within the authorized NextAgora scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextagora.create",
+      "name": "Create NextAgora",
+      "description": "Create records within the authorized NextAgora scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextagora.update",
+      "name": "Update NextAgora",
+      "description": "Update records within the authorized NextAgora scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextagora.deactivate",
+      "name": "Deactivate / reactivate NextAgora",
+      "description": "Deactivate / reactivate records within the authorized NextAgora scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextagora.delete",
+      "name": "Permanently delete NextAgora",
+      "description": "Permanently delete records within the authorized NextAgora scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

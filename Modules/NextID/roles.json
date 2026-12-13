@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextid",
+  "roles": [
+    {
+      "code": "nextid.view",
+      "name": "View NextID",
+      "description": "View records within the authorized NextID scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextid.create",
+      "name": "Create NextID",
+      "description": "Create records within the authorized NextID scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextid.update",
+      "name": "Update NextID",
+      "description": "Update records within the authorized NextID scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextid.deactivate",
+      "name": "Deactivate / reactivate NextID",
+      "description": "Deactivate / reactivate records within the authorized NextID scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextid.delete",
+      "name": "Permanently delete NextID",
+      "description": "Permanently delete records within the authorized NextID scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

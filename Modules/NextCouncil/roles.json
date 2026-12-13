@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextcouncil",
+  "roles": [
+    {
+      "code": "nextcouncil.view",
+      "name": "View NextCouncil",
+      "description": "View records within the authorized NextCouncil scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcouncil.create",
+      "name": "Create NextCouncil",
+      "description": "Create records within the authorized NextCouncil scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcouncil.update",
+      "name": "Update NextCouncil",
+      "description": "Update records within the authorized NextCouncil scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcouncil.deactivate",
+      "name": "Deactivate / reactivate NextCouncil",
+      "description": "Deactivate / reactivate records within the authorized NextCouncil scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcouncil.delete",
+      "name": "Permanently delete NextCouncil",
+      "description": "Permanently delete records within the authorized NextCouncil scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

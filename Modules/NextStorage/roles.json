@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextstorage",
+  "roles": [
+    {
+      "code": "nextstorage.view",
+      "name": "View NextStorage",
+      "description": "View records within the authorized NextStorage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextstorage.create",
+      "name": "Create NextStorage",
+      "description": "Create records within the authorized NextStorage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextstorage.update",
+      "name": "Update NextStorage",
+      "description": "Update records within the authorized NextStorage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextstorage.deactivate",
+      "name": "Deactivate / reactivate NextStorage",
+      "description": "Deactivate / reactivate records within the authorized NextStorage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextstorage.delete",
+      "name": "Permanently delete NextStorage",
+      "description": "Permanently delete records within the authorized NextStorage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

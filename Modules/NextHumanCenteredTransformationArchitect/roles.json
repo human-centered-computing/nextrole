@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nexthumancenteredtransformationarchitect",
+  "roles": [
+    {
+      "code": "nexthumancenteredtransformationarchitect.view",
+      "name": "View NextHumanCenteredTransformationArchitect",
+      "description": "View records within the authorized NextHumanCenteredTransformationArchitect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexthumancenteredtransformationarchitect.create",
+      "name": "Create NextHumanCenteredTransformationArchitect",
+      "description": "Create records within the authorized NextHumanCenteredTransformationArchitect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexthumancenteredtransformationarchitect.update",
+      "name": "Update NextHumanCenteredTransformationArchitect",
+      "description": "Update records within the authorized NextHumanCenteredTransformationArchitect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexthumancenteredtransformationarchitect.deactivate",
+      "name": "Deactivate / reactivate NextHumanCenteredTransformationArchitect",
+      "description": "Deactivate / reactivate records within the authorized NextHumanCenteredTransformationArchitect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexthumancenteredtransformationarchitect.delete",
+      "name": "Permanently delete NextHumanCenteredTransformationArchitect",
+      "description": "Permanently delete records within the authorized NextHumanCenteredTransformationArchitect scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

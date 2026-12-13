@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextmessage",
+  "roles": [
+    {
+      "code": "nextmessage.view",
+      "name": "View NextMessage",
+      "description": "View records within the authorized NextMessage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextmessage.create",
+      "name": "Create NextMessage",
+      "description": "Create records within the authorized NextMessage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextmessage.update",
+      "name": "Update NextMessage",
+      "description": "Update records within the authorized NextMessage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextmessage.deactivate",
+      "name": "Deactivate / reactivate NextMessage",
+      "description": "Deactivate / reactivate records within the authorized NextMessage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextmessage.delete",
+      "name": "Permanently delete NextMessage",
+      "description": "Permanently delete records within the authorized NextMessage scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

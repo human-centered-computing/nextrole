@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextdocs",
+  "roles": [
+    {
+      "code": "nextdocs.view",
+      "name": "View NextDocs",
+      "description": "View records within the authorized NextDocs scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdocs.create",
+      "name": "Create NextDocs",
+      "description": "Create records within the authorized NextDocs scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdocs.update",
+      "name": "Update NextDocs",
+      "description": "Update records within the authorized NextDocs scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdocs.deactivate",
+      "name": "Deactivate / reactivate NextDocs",
+      "description": "Deactivate / reactivate records within the authorized NextDocs scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdocs.delete",
+      "name": "Permanently delete NextDocs",
+      "description": "Permanently delete records within the authorized NextDocs scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

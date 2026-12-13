@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextsecurity",
+  "roles": [
+    {
+      "code": "nextsecurity.view",
+      "name": "View NextSecurity",
+      "description": "View records within the authorized NextSecurity scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsecurity.create",
+      "name": "Create NextSecurity",
+      "description": "Create records within the authorized NextSecurity scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsecurity.update",
+      "name": "Update NextSecurity",
+      "description": "Update records within the authorized NextSecurity scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsecurity.deactivate",
+      "name": "Deactivate / reactivate NextSecurity",
+      "description": "Deactivate / reactivate records within the authorized NextSecurity scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsecurity.delete",
+      "name": "Permanently delete NextSecurity",
+      "description": "Permanently delete records within the authorized NextSecurity scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextreport",
+  "roles": [
+    {
+      "code": "nextreport.view",
+      "name": "View NextReport",
+      "description": "View records within the authorized NextReport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextreport.create",
+      "name": "Create NextReport",
+      "description": "Create records within the authorized NextReport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextreport.update",
+      "name": "Update NextReport",
+      "description": "Update records within the authorized NextReport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextreport.deactivate",
+      "name": "Deactivate / reactivate NextReport",
+      "description": "Deactivate / reactivate records within the authorized NextReport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextreport.delete",
+      "name": "Permanently delete NextReport",
+      "description": "Permanently delete records within the authorized NextReport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

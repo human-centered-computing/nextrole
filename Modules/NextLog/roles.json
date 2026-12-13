@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextlog",
+  "roles": [
+    {
+      "code": "nextlog.view",
+      "name": "View NextLog",
+      "description": "View records within the authorized NextLog scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextlog.create",
+      "name": "Create NextLog",
+      "description": "Create records within the authorized NextLog scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextlog.update",
+      "name": "Update NextLog",
+      "description": "Update records within the authorized NextLog scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextlog.deactivate",
+      "name": "Deactivate / reactivate NextLog",
+      "description": "Deactivate / reactivate records within the authorized NextLog scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextlog.delete",
+      "name": "Permanently delete NextLog",
+      "description": "Permanently delete records within the authorized NextLog scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextcontribution",
+  "roles": [
+    {
+      "code": "nextcontribution.view",
+      "name": "View NextContribution",
+      "description": "View records within the authorized NextContribution scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcontribution.create",
+      "name": "Create NextContribution",
+      "description": "Create records within the authorized NextContribution scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcontribution.update",
+      "name": "Update NextContribution",
+      "description": "Update records within the authorized NextContribution scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcontribution.deactivate",
+      "name": "Deactivate / reactivate NextContribution",
+      "description": "Deactivate / reactivate records within the authorized NextContribution scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcontribution.delete",
+      "name": "Permanently delete NextContribution",
+      "description": "Permanently delete records within the authorized NextContribution scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

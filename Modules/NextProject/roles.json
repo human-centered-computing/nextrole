@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextproject",
+  "roles": [
+    {
+      "code": "nextproject.view",
+      "name": "View NextProject",
+      "description": "Local pilot: view/create draft candidates or link source-verified feedback only; project approval/launch is separate.",
+      "riskLevel": "LOW",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextproject.create",
+      "name": "Create NextProject",
+      "description": "Local pilot: view/create draft candidates or link source-verified feedback only; project approval/launch is separate.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextproject.update",
+      "name": "Update NextProject",
+      "description": "Local pilot: view/create draft candidates or link source-verified feedback only; project approval/launch is separate.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextproject.deactivate",
+      "name": "Deactivate / reactivate NextProject",
+      "description": "Deactivate / reactivate records within the authorized NextProject scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextproject.delete",
+      "name": "Permanently delete NextProject",
+      "description": "Permanently delete records within the authorized NextProject scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

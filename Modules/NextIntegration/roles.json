@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextintegration",
+  "roles": [
+    {
+      "code": "nextintegration.view",
+      "name": "View NextIntegration",
+      "description": "View records within the authorized NextIntegration scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextintegration.create",
+      "name": "Create NextIntegration",
+      "description": "Create records within the authorized NextIntegration scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextintegration.update",
+      "name": "Update NextIntegration",
+      "description": "Update records within the authorized NextIntegration scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextintegration.deactivate",
+      "name": "Deactivate / reactivate NextIntegration",
+      "description": "Deactivate / reactivate records within the authorized NextIntegration scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextintegration.delete",
+      "name": "Permanently delete NextIntegration",
+      "description": "Permanently delete records within the authorized NextIntegration scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

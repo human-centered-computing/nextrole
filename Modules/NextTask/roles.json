@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nexttask",
+  "roles": [
+    {
+      "code": "nexttask.view",
+      "name": "View NextTask",
+      "description": "View records within the authorized NextTask scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexttask.create",
+      "name": "Create NextTask",
+      "description": "Create records within the authorized NextTask scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexttask.update",
+      "name": "Update NextTask",
+      "description": "Update records within the authorized NextTask scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexttask.deactivate",
+      "name": "Deactivate / reactivate NextTask",
+      "description": "Deactivate / reactivate records within the authorized NextTask scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexttask.delete",
+      "name": "Permanently delete NextTask",
+      "description": "Permanently delete records within the authorized NextTask scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

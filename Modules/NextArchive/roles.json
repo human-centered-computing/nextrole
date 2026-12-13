@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextarchive",
+  "roles": [
+    {
+      "code": "nextarchive.view",
+      "name": "View NextArchive",
+      "description": "View records within the authorized NextArchive scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextarchive.create",
+      "name": "Create NextArchive",
+      "description": "Create records within the authorized NextArchive scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextarchive.update",
+      "name": "Update NextArchive",
+      "description": "Update records within the authorized NextArchive scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextarchive.deactivate",
+      "name": "Deactivate / reactivate NextArchive",
+      "description": "Deactivate / reactivate records within the authorized NextArchive scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextarchive.delete",
+      "name": "Permanently delete NextArchive",
+      "description": "Permanently delete records within the authorized NextArchive scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

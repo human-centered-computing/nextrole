@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextaudit",
+  "roles": [
+    {
+      "code": "nextaudit.view",
+      "name": "View NextAudit",
+      "description": "View records within the authorized NextAudit scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextaudit.create",
+      "name": "Create NextAudit",
+      "description": "Create records within the authorized NextAudit scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextaudit.update",
+      "name": "Update NextAudit",
+      "description": "Update records within the authorized NextAudit scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextaudit.deactivate",
+      "name": "Deactivate / reactivate NextAudit",
+      "description": "Deactivate / reactivate records within the authorized NextAudit scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextaudit.delete",
+      "name": "Permanently delete NextAudit",
+      "description": "Permanently delete records within the authorized NextAudit scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

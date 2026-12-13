@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextarchitecture",
+  "roles": [
+    {
+      "code": "nextarchitecture.view",
+      "name": "View NextArchitecture",
+      "description": "View records within the authorized NextArchitecture scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextarchitecture.create",
+      "name": "Create NextArchitecture",
+      "description": "Create records within the authorized NextArchitecture scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextarchitecture.update",
+      "name": "Update NextArchitecture",
+      "description": "Update records within the authorized NextArchitecture scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextarchitecture.deactivate",
+      "name": "Deactivate / reactivate NextArchitecture",
+      "description": "Deactivate / reactivate records within the authorized NextArchitecture scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextarchitecture.delete",
+      "name": "Permanently delete NextArchitecture",
+      "description": "Permanently delete records within the authorized NextArchitecture scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

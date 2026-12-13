@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextsearch",
+  "roles": [
+    {
+      "code": "nextsearch.view",
+      "name": "View NextSearch",
+      "description": "View records within the authorized NextSearch scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsearch.create",
+      "name": "Create NextSearch",
+      "description": "Create records within the authorized NextSearch scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsearch.update",
+      "name": "Update NextSearch",
+      "description": "Update records within the authorized NextSearch scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsearch.deactivate",
+      "name": "Deactivate / reactivate NextSearch",
+      "description": "Deactivate / reactivate records within the authorized NextSearch scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsearch.delete",
+      "name": "Permanently delete NextSearch",
+      "description": "Permanently delete records within the authorized NextSearch scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

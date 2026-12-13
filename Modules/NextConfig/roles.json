@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextconfig",
+  "roles": [
+    {
+      "code": "nextconfig.view",
+      "name": "View NextConfig",
+      "description": "View records within the authorized NextConfig scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextconfig.create",
+      "name": "Create NextConfig",
+      "description": "Create records within the authorized NextConfig scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextconfig.update",
+      "name": "Update NextConfig",
+      "description": "Update records within the authorized NextConfig scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextconfig.deactivate",
+      "name": "Deactivate / reactivate NextConfig",
+      "description": "Deactivate / reactivate records within the authorized NextConfig scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextconfig.delete",
+      "name": "Permanently delete NextConfig",
+      "description": "Permanently delete records within the authorized NextConfig scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

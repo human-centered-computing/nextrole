@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextsupport",
+  "roles": [
+    {
+      "code": "nextsupport.view",
+      "name": "View NextSupport",
+      "description": "View records within the authorized NextSupport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsupport.create",
+      "name": "Create NextSupport",
+      "description": "Create records within the authorized NextSupport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsupport.update",
+      "name": "Update NextSupport",
+      "description": "Update records within the authorized NextSupport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsupport.deactivate",
+      "name": "Deactivate / reactivate NextSupport",
+      "description": "Deactivate / reactivate records within the authorized NextSupport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextsupport.delete",
+      "name": "Permanently delete NextSupport",
+      "description": "Permanently delete records within the authorized NextSupport scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

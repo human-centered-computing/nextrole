@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextapproval",
+  "roles": [
+    {
+      "code": "nextapproval.view",
+      "name": "View NextApproval",
+      "description": "View records within the authorized NextApproval scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextapproval.create",
+      "name": "Create NextApproval",
+      "description": "Create records within the authorized NextApproval scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextapproval.update",
+      "name": "Update NextApproval",
+      "description": "Update records within the authorized NextApproval scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextapproval.deactivate",
+      "name": "Deactivate / reactivate NextApproval",
+      "description": "Deactivate / reactivate records within the authorized NextApproval scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextapproval.delete",
+      "name": "Permanently delete NextApproval",
+      "description": "Permanently delete records within the authorized NextApproval scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

@@ -118,3 +118,26 @@ flowchart TD
 [Server](service/server.py) · [Catalog and authorization tests](service/test_catalog.py)
 
 This diagram describes the implementation in this repository. It is not a deployment or browser acceptance claim.
+
+### Module role manifests
+
+`Modules/<ModuleName>/roles.json` is the English-only catalog of module
+role definitions. The initial manifests capture the role codes and enforcement
+states declared in the NextConfig authorization catalog; they contain no identity,
+institution configuration, credentials or role assignments. The revision is
+recorded in `Modules/index.json`. A catalog entry does not prove that a deployed
+module enforces it.
+
+NextSetup and the NextMonitor installation backend should use the same
+version-pinned catalog and planner. For example, to inspect the create-only
+plan for NextAI, after excluding an existing role:
+
+```sh
+python3 service/module_role_seed.py nextai --existing-role nextai.view
+```
+
+Only missing roles marked `IMPLEMENTED` appear in the plan. Unknown modules
+fail closed; planned and UI-only entries stay in the catalog. The plan does not
+contact NextID, change existing role records or grant any permission. A trusted
+installer must apply the plan with its authorized NextID service identity,
+separately from user or group role assignment.

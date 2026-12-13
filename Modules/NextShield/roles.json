@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextshield",
+  "roles": [
+    {
+      "code": "nextshield.view",
+      "name": "Use NextShield",
+      "description": "Mask and restore text within the authenticated user session.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "IMPLEMENTED"
+    }
+  ]
+}

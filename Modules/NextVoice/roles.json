@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextvoice",
+  "roles": [
+    {
+      "code": "nextvoice.view",
+      "name": "View NextVoice",
+      "description": "View records within the authorized NextVoice scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvoice.create",
+      "name": "Create NextVoice",
+      "description": "Create records within the authorized NextVoice scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvoice.update",
+      "name": "Update NextVoice",
+      "description": "Update records within the authorized NextVoice scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvoice.deactivate",
+      "name": "Deactivate / reactivate NextVoice",
+      "description": "Deactivate / reactivate records within the authorized NextVoice scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvoice.delete",
+      "name": "Permanently delete NextVoice",
+      "description": "Permanently delete records within the authorized NextVoice scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvoice.center.view",
+      "name": "View institution feedback center",
+      "description": "View institution feedback center. Requires exact institution scope and center view; no automatic grant.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextvoice.center.create",
+      "name": "Create feedback for a validated registered user",
+      "description": "Create feedback for a validated registered user. Requires exact institution scope and center view; no automatic grant.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextvoice.center.assign",
+      "name": "Assign a case to an active institution unit",
+      "description": "Assign a case to an active institution unit. Requires exact institution scope and center view; no automatic grant.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextvoice.center.respond",
+      "name": "Send a submitter-visible case response",
+      "description": "Send a submitter-visible case response. Requires exact institution scope and center view; no automatic grant.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextvoice.center.resolve",
+      "name": "Resolve a case with a submitter-visible explanation",
+      "description": "Resolve a case with a submitter-visible explanation. Requires exact institution scope and center view; no automatic grant.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextvoice.center.representatives",
+      "name": "Manage unit representatives",
+      "description": "Create, deactivate and reactivate NextID user unit memberships in NextVoiceCenter. Requires Center view and institution scope; no identity administration grant.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextvoice.center.projects",
+      "name": "Link transformation projects",
+      "description": "Verify source feedback for creating or linking authorized NextProject candidates. Requires Center view and project operation permissions.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    }
+  ]
+}

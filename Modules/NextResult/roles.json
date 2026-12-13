@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextresult",
+  "roles": [
+    {
+      "code": "nextresult.view",
+      "name": "View NextResult",
+      "description": "Local pilot: authorized self-report evidence view or designated-producer ingestion; not verified human benefit.",
+      "riskLevel": "LOW",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextresult.create",
+      "name": "Create NextResult",
+      "description": "Create records within the authorized NextResult scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextresult.update",
+      "name": "Update NextResult",
+      "description": "Update records within the authorized NextResult scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextresult.deactivate",
+      "name": "Deactivate / reactivate NextResult",
+      "description": "Deactivate / reactivate records within the authorized NextResult scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextresult.delete",
+      "name": "Permanently delete NextResult",
+      "description": "Permanently delete records within the authorized NextResult scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextresult.ingest",
+      "name": "Receive NextVoice outcome evidence",
+      "description": "Local pilot: authorized self-report evidence view or designated-producer ingestion; not verified human benefit.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    }
+  ]
+}
