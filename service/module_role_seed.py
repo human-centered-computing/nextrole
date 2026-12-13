@@ -1,8 +1,10 @@
-"""Build a module-specific, create-only role plan. Never grants or writes roles."""
+"""Plan and provision module roles without assigning permissions."""
 import argparse
 import json
 import re
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1] / "Modules"
 CODE = re.compile(r"next[a-z0-9]+")
@@ -50,6 +52,33 @@ def seed_plan(module, existing_roles=(), root=ROOT):
             "create": [{"name": r["code"], "description": r["description"]}
                        for r in roles_for(module, root)
                        if r["enforcement"] == "IMPLEMENTED" and r["code"] not in existing]}
+
+def provision_roles(module, api, *, root=ROOT):
+    """Use the installer's already authorized, realm-scoped admin transport."""
+    plan = seed_plan(module, root=root)
+    created, unchanged = [], []
+    for role in plan["create"]:
+        name = role["name"]
+        path = "/roles/" + quote(name, safe="")
+        try:
+            current = api("GET", path)
+        except HTTPError as missing:
+            if missing.code != 404:
+                raise
+            try:
+                api("POST", "/roles", role)
+            except HTTPError as race:
+                if race.code != 409:
+                    raise
+                current = api("GET", path)
+            else:
+                created.append(name)
+                continue
+        if not isinstance(current, dict) or current.get("name") != name:
+            raise ValueError("Existing role could not be verified")
+        unchanged.append(name)
+    return {"created": created, "unchanged": unchanged}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

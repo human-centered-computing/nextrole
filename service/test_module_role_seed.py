@@ -37,3 +37,35 @@ class ModuleRoleSeedTests(unittest.TestCase):
                           "riskLevel":"LOW","enforcement":"IMPLEMENTED"}]}))
             with self.assertRaises(ValueError):
                 seed_plan("nextai", root=root)
+
+    def test_create_only_repeated_install_preserves_existing_role(self):
+        from urllib.error import HTTPError
+        from module_role_seed import provision_roles
+        state = {"nextai.view": {"name": "nextai.view", "description": "Existing"}}
+        writes = []
+
+        def api(method, path, payload=None):
+            if method == "GET":
+                name = path.removeprefix("/roles/")
+                if name not in state:
+                    raise HTTPError(path, 404, "Missing role", {}, None)
+                return state[name]
+            self.assertEqual((method, path), ("POST", "/roles"))
+            state[payload["name"]] = payload
+            writes.append(payload["name"])
+
+        self.assertEqual(provision_roles("nextai", api)["created"], ["nextai.create"])
+        self.assertEqual(provision_roles("nextai", api)["created"], [])
+        self.assertEqual(state["nextai.view"]["description"], "Existing")
+        self.assertEqual(writes, ["nextai.create"])
+
+    def test_permission_denial_does_not_write(self):
+        from urllib.error import HTTPError
+        from module_role_seed import provision_roles
+
+        def api(method, path):
+            self.assertEqual(method, "GET")
+            raise HTTPError(path, 403, "Forbidden", {}, None)
+
+        with self.assertRaises(HTTPError):
+            provision_roles("nextai", api)
