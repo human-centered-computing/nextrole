@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextdesign",
+  "roles": [
+    {
+      "code": "nextdesign.view",
+      "name": "View NextDesign",
+      "description": "View records within the authorized NextDesign scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdesign.create",
+      "name": "Create NextDesign",
+      "description": "Create records within the authorized NextDesign scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdesign.update",
+      "name": "Update NextDesign",
+      "description": "Update records within the authorized NextDesign scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdesign.deactivate",
+      "name": "Deactivate / reactivate NextDesign",
+      "description": "Deactivate / reactivate records within the authorized NextDesign scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdesign.delete",
+      "name": "Permanently delete NextDesign",
+      "description": "Permanently delete records within the authorized NextDesign scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

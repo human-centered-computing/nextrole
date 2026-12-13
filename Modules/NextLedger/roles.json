@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextledger",
+  "roles": [
+    {
+      "code": "nextledger.view",
+      "name": "View NextLedger",
+      "description": "View records within the authorized NextLedger scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextledger.create",
+      "name": "Create NextLedger",
+      "description": "Create records within the authorized NextLedger scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextledger.update",
+      "name": "Update NextLedger",
+      "description": "Update records within the authorized NextLedger scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextledger.deactivate",
+      "name": "Deactivate / reactivate NextLedger",
+      "description": "Deactivate / reactivate records within the authorized NextLedger scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextledger.delete",
+      "name": "Permanently delete NextLedger",
+      "description": "Permanently delete records within the authorized NextLedger scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

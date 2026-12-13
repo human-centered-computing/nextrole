@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextcode",
+  "roles": [
+    {
+      "code": "nextcode.view",
+      "name": "View NextCode",
+      "description": "View records within the authorized NextCode scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcode.create",
+      "name": "Create NextCode",
+      "description": "Create records within the authorized NextCode scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcode.update",
+      "name": "Update NextCode",
+      "description": "Update records within the authorized NextCode scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcode.deactivate",
+      "name": "Deactivate / reactivate NextCode",
+      "description": "Deactivate / reactivate records within the authorized NextCode scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextcode.delete",
+      "name": "Permanently delete NextCode",
+      "description": "Permanently delete records within the authorized NextCode scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

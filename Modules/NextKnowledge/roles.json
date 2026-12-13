@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextknowledge",
+  "roles": [
+    {
+      "code": "nextknowledge.view",
+      "name": "View NextKnowledge",
+      "description": "View records within the authorized NextKnowledge scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextknowledge.create",
+      "name": "Create NextKnowledge",
+      "description": "Create records within the authorized NextKnowledge scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextknowledge.update",
+      "name": "Update NextKnowledge",
+      "description": "Update records within the authorized NextKnowledge scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextknowledge.deactivate",
+      "name": "Deactivate / reactivate NextKnowledge",
+      "description": "Deactivate / reactivate records within the authorized NextKnowledge scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextknowledge.delete",
+      "name": "Permanently delete NextKnowledge",
+      "description": "Permanently delete records within the authorized NextKnowledge scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

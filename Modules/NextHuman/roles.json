@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nexthuman",
+  "roles": [
+    {
+      "code": "nexthuman.view",
+      "name": "View NextHuman",
+      "description": "View records within the authorized NextHuman scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexthuman.create",
+      "name": "Create NextHuman",
+      "description": "Create records within the authorized NextHuman scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexthuman.update",
+      "name": "Update NextHuman",
+      "description": "Update records within the authorized NextHuman scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexthuman.deactivate",
+      "name": "Deactivate / reactivate NextHuman",
+      "description": "Deactivate / reactivate records within the authorized NextHuman scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nexthuman.delete",
+      "name": "Permanently delete NextHuman",
+      "description": "Permanently delete records within the authorized NextHuman scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

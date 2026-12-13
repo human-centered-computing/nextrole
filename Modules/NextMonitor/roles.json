@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextmonitor",
+  "roles": [
+    {
+      "code": "nextmonitor.view",
+      "name": "View NextMonitor",
+      "description": "View records within the authorized NextMonitor scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextmonitor.create",
+      "name": "Create NextMonitor",
+      "description": "Create records within the authorized NextMonitor scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextmonitor.update",
+      "name": "Update NextMonitor",
+      "description": "Update records within the authorized NextMonitor scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextmonitor.deactivate",
+      "name": "Deactivate / reactivate NextMonitor",
+      "description": "Deactivate / reactivate records within the authorized NextMonitor scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextmonitor.delete",
+      "name": "Permanently delete NextMonitor",
+      "description": "Permanently delete records within the authorized NextMonitor scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

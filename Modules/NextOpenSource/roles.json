@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextopensource",
+  "roles": [
+    {
+      "code": "nextopensource.view",
+      "name": "View NextOpenSource",
+      "description": "View records within the authorized NextOpenSource scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextopensource.create",
+      "name": "Create NextOpenSource",
+      "description": "Create records within the authorized NextOpenSource scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextopensource.update",
+      "name": "Update NextOpenSource",
+      "description": "Update records within the authorized NextOpenSource scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextopensource.deactivate",
+      "name": "Deactivate / reactivate NextOpenSource",
+      "description": "Deactivate / reactivate records within the authorized NextOpenSource scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextopensource.delete",
+      "name": "Permanently delete NextOpenSource",
+      "description": "Permanently delete records within the authorized NextOpenSource scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

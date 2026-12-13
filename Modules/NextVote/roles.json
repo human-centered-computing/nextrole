@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextvote",
+  "roles": [
+    {
+      "code": "nextvote.view",
+      "name": "View NextVote",
+      "description": "View records within the authorized NextVote scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvote.create",
+      "name": "Create NextVote",
+      "description": "Create records within the authorized NextVote scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvote.update",
+      "name": "Update NextVote",
+      "description": "Update records within the authorized NextVote scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvote.deactivate",
+      "name": "Deactivate / reactivate NextVote",
+      "description": "Deactivate / reactivate records within the authorized NextVote scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextvote.delete",
+      "name": "Permanently delete NextVote",
+      "description": "Permanently delete records within the authorized NextVote scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextlife",
+  "roles": [
+    {
+      "code": "nextlife.view",
+      "name": "View NextLife",
+      "description": "View records within the authorized NextLife scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextlife.create",
+      "name": "Create NextLife",
+      "description": "Create records within the authorized NextLife scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextlife.update",
+      "name": "Update NextLife",
+      "description": "Update records within the authorized NextLife scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextlife.deactivate",
+      "name": "Deactivate / reactivate NextLife",
+      "description": "Deactivate / reactivate records within the authorized NextLife scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextlife.delete",
+      "name": "Permanently delete NextLife",
+      "description": "Permanently delete records within the authorized NextLife scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

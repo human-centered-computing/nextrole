@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextdata",
+  "roles": [
+    {
+      "code": "nextdata.view",
+      "name": "View NextData",
+      "description": "View records within the authorized NextData scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdata.create",
+      "name": "Create NextData",
+      "description": "Create records within the authorized NextData scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdata.update",
+      "name": "Update NextData",
+      "description": "Update records within the authorized NextData scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdata.deactivate",
+      "name": "Deactivate / reactivate NextData",
+      "description": "Deactivate / reactivate records within the authorized NextData scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdata.delete",
+      "name": "Permanently delete NextData",
+      "description": "Permanently delete records within the authorized NextData scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

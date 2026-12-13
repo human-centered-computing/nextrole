@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextrole",
+  "roles": [
+    {
+      "code": "nextrole.view",
+      "name": "View NextRole",
+      "description": "View records within the authorized NextRole scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextrole.create",
+      "name": "Create NextRole",
+      "description": "Create records within the authorized NextRole scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextrole.update",
+      "name": "Update NextRole",
+      "description": "Update records within the authorized NextRole scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextrole.deactivate",
+      "name": "Deactivate / reactivate NextRole",
+      "description": "Deactivate / reactivate records within the authorized NextRole scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextrole.delete",
+      "name": "Permanently delete NextRole",
+      "description": "Permanently delete records within the authorized NextRole scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextrole.assignment.assign",
+      "name": "Assign roles",
+      "description": "Assign roles. A separate operation permission and applicable scope remain required.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextrole.assignment.revoke",
+      "name": "Revoke roles",
+      "description": "Revoke roles. A separate operation permission and applicable scope remain required.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    }
+  ]
+}

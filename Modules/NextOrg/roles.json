@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextorg",
+  "roles": [
+    {
+      "code": "nextorg.view",
+      "name": "View NextOrg",
+      "description": "View records within the authorized NextOrg scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextorg.create",
+      "name": "Create NextOrg",
+      "description": "Create records within the authorized NextOrg scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextorg.update",
+      "name": "Update NextOrg",
+      "description": "Update records within the authorized NextOrg scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextorg.deactivate",
+      "name": "Deactivate / reactivate NextOrg",
+      "description": "Deactivate / reactivate records within the authorized NextOrg scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextorg.delete",
+      "name": "Permanently delete NextOrg",
+      "description": "Permanently delete records within the authorized NextOrg scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextorg.routing.read",
+      "name": "Read active routing targets",
+      "description": "Read active routing targets. A separate operation permission and applicable scope remain required.",
+      "riskLevel": "LOW",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextorg.global",
+      "name": "Explicit cross-institution scope, no operation grant",
+      "description": "Explicit cross-institution scope, no operation grant. A separate operation permission and applicable scope remain required.",
+      "riskLevel": "CRITICAL",
+      "enforcement": "IMPLEMENTED"
+    }
+  ]
+}

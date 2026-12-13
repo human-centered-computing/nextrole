@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextethics",
+  "roles": [
+    {
+      "code": "nextethics.view",
+      "name": "View Next Ethics",
+      "description": "Read the workspace; each source API enforces its own scope. Does not authorize approval or decision changes.",
+      "riskLevel": "LOW",
+      "enforcement": "UI_ONLY"
+    }
+  ]
+}

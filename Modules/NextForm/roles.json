@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextform",
+  "roles": [
+    {
+      "code": "nextform.view",
+      "name": "View NextForm",
+      "description": "View records within the authorized NextForm scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextform.create",
+      "name": "Create NextForm",
+      "description": "Create records within the authorized NextForm scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextform.update",
+      "name": "Update NextForm",
+      "description": "Update records within the authorized NextForm scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextform.deactivate",
+      "name": "Deactivate / reactivate NextForm",
+      "description": "Deactivate / reactivate records within the authorized NextForm scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextform.delete",
+      "name": "Permanently delete NextForm",
+      "description": "Permanently delete records within the authorized NextForm scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

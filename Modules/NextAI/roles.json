@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextai",
+  "roles": [
+    {
+      "code": "nextai.view",
+      "name": "View NextAI",
+      "description": "Assistance-only gateway: approved provider required for drafts; human review, no executed actions.",
+      "riskLevel": "LOW",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextai.create",
+      "name": "Create NextAI",
+      "description": "Assistance-only gateway: approved provider required for drafts; human review, no executed actions.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "IMPLEMENTED"
+    },
+    {
+      "code": "nextai.update",
+      "name": "Update NextAI",
+      "description": "Update records within the authorized NextAI scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextai.deactivate",
+      "name": "Deactivate / reactivate NextAI",
+      "description": "Deactivate / reactivate records within the authorized NextAI scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextai.delete",
+      "name": "Permanently delete NextAI",
+      "description": "Permanently delete records within the authorized NextAI scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

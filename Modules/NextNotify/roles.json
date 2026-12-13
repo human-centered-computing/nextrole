@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextnotify",
+  "roles": [
+    {
+      "code": "nextnotify.view",
+      "name": "View NextNotify",
+      "description": "View records within the authorized NextNotify scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextnotify.create",
+      "name": "Create NextNotify",
+      "description": "Create records within the authorized NextNotify scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextnotify.update",
+      "name": "Update NextNotify",
+      "description": "Update records within the authorized NextNotify scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextnotify.deactivate",
+      "name": "Deactivate / reactivate NextNotify",
+      "description": "Deactivate / reactivate records within the authorized NextNotify scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextnotify.delete",
+      "name": "Permanently delete NextNotify",
+      "description": "Permanently delete records within the authorized NextNotify scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}

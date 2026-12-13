@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "module": "nextdeveloper",
+  "roles": [
+    {
+      "code": "nextdeveloper.view",
+      "name": "View NextDeveloper",
+      "description": "View records within the authorized NextDeveloper scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "LOW",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdeveloper.create",
+      "name": "Create NextDeveloper",
+      "description": "Create records within the authorized NextDeveloper scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdeveloper.update",
+      "name": "Update NextDeveloper",
+      "description": "Update records within the authorized NextDeveloper scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdeveloper.deactivate",
+      "name": "Deactivate / reactivate NextDeveloper",
+      "description": "Deactivate / reactivate records within the authorized NextDeveloper scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "MEDIUM",
+      "enforcement": "PLANNED"
+    },
+    {
+      "code": "nextdeveloper.delete",
+      "name": "Permanently delete NextDeveloper",
+      "description": "Permanently delete records within the authorized NextDeveloper scope. Role registration alone does not activate or implement the operation.",
+      "riskLevel": "HIGH",
+      "enforcement": "PLANNED"
+    }
+  ]
+}
