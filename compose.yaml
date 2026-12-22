@@ -11,6 +11,7 @@
         "NEXTROLE_NEXTID_URL": "${NEXTID_INTERNAL_URL:?Set identity URL}",
         "NEXTROLE_NEXTID_REALM": "${NEXTID_REALM:?Set realm}",
         "NEXTROLE_ISSUER_URI": "${NEXTID_ISSUER:?Set issuer}",
+        "NEXTROLE_LOCAL_DIRECTORY_SUBJECT": "${NEXTROLE_LOCAL_DIRECTORY_SUBJECT:-}",
         "NEXTROLE_NEXTID_CLIENT_ID": "nextrole-service",
         "NEXTROLE_NEXTID_CLIENT_SECRET": "${NEXTROLE_SERVICE_SECRET:?Set service credential}",
         "NEXTROLE_NEXTLOG_AUDIT_URL": "${NEXTLOG_AUDIT_URL:-http://host.docker.internal:8193/api/audit-events}",

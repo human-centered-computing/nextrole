@@ -836,6 +836,29 @@ def require_fields(payload, *fields):
         raise ApiError(400, f"Missing required fields: {', '.join(missing)}")
 
 
+LOCAL_DIRECTORY_SUBJECT = os.getenv("NEXTROLE_LOCAL_DIRECTORY_SUBJECT", "").strip()
+LOCAL_DIRECTORY_ISSUER = "http://nextlife.localhost/id/realms/nextlife"
+
+
+def local_admin_directory_read(claims, *, method, write, issuer=ISSUER,
+                               subject=LOCAL_DIRECTORY_SUBJECT):
+    """Scope the opt-in compatibility mapping to one local NextLife admin."""
+    if method != "GET" or write or issuer != LOCAL_DIRECTORY_ISSUER:
+        return False
+    try:
+        if not subject or str(uuid.UUID(subject)) != subject:
+            return False
+    except (TypeError, ValueError):
+        return False
+    realm = claims.get("realm_access")
+    roles = realm.get("roles") if isinstance(realm, dict) else None
+    return (claims.get("iss") == issuer
+            and claims.get("sub") == subject
+            and claims.get("azp") == "nextlife-web"
+            and claims.get("typ") == "Bearer"
+            and isinstance(roles, list) and "nextlife.admin" in roles)
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "NextRoleCore/1.0"
 
@@ -933,7 +956,8 @@ class Handler(BaseHTTPRequestHandler):
         claims = nextid.validate_user_token(authorization.removeprefix("Bearer ").strip())
         roles = set((claims.get("realm_access") or {}).get("roles") or [])
         groups = set(claims.get("groups") or [])
-        if not roles.intersection(READ_ROLES) and not groups.intersection(READ_GROUPS):
+        if (not roles.intersection(READ_ROLES) and not groups.intersection(READ_GROUPS)
+                and not local_admin_directory_read(claims, method=self.command, write=write)):
             raise ApiError(403, "NextRole read permission is required")
         if write:
             operation="nextrole.assignment.revoke" if self.command=="DELETE" else "nextrole.assignment.assign"
